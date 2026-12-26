@@ -56,4 +56,4 @@
 
 | ← Anterior | Siguiente → |
 |:---|---:|
-| [Webgrafía — Semana 03](../4-recursos/webgrafia/README.md) | [Bootcamp YOLO con Python — Índice de semanas](../../README.md) |
+| [Webgrafía — Semana 03](../4-recursos/webgrafia/README.md) | [Semana 04 — CNN y detección por dentro](../../week-04-cnn_y_deteccion_por_dentro/README.md) |

@@ -10,7 +10,7 @@ enlace.
 | [01](week-01-imagen_como_matriz_y_primera_inferencia/README.md) | [La imagen como matriz y tu primera inferencia](week-01-imagen_como_matriz_y_primera_inferencia/README.md) | ✅ |
 | [02](week-02-opencv_geometria_y_video/README.md) | [OpenCV, geometría y video](week-02-opencv_geometria_y_video/README.md) | ✅ |
 | [03](week-03-redes_neuronales_con_pytorch/README.md) | [Redes neuronales con PyTorch](week-03-redes_neuronales_con_pytorch/README.md) | ✅ |
-| 04 | CNN y detección por dentro | ⬜ |
+| [04](week-04-cnn_y_deteccion_por_dentro/README.md) | [CNN y detección por dentro](week-04-cnn_y_deteccion_por_dentro/README.md) | ✅ |
 
 ## Fase 2 — Datos y entrenamiento (05-08, 40 h)
 

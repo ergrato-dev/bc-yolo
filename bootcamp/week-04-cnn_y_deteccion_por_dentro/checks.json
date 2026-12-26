@@ -1,0 +1,76 @@
+{
+  "week": "04",
+  "title": "CNN y detección por dentro",
+  "checks": [
+    {
+      "description": "Las pruebas de convolution.py pasan",
+      "command": "uv run python test_convolution.py",
+      "hint": "2-practicas/01-una-convolucion-a-mano.md, paso 2"
+    },
+    {
+      "description": "La CNN acierta al menos el 90 % con las figuras movidas 4 píxeles",
+      "command": "uv run python -c \"\nimport torch\nfrom torch.utils.data import DataLoader, TensorDataset\nfrom cnn import build_cnn\nfrom shapes import evaluate, load_split\ns = torch.load('models/cnn_shapes.pt', weights_only=True)\nd, c = load_split('photos/shapes/val')\nm = build_cnn(len(c)); m.load_state_dict(s['weights'])\nx, y = d.tensors\nassert s['classes'] == c and evaluate(m, DataLoader(TensorDataset(torch.roll(x, (4, 4), (2, 3)), y), batch_size=32))[1] >= 0.9\n\"",
+      "hint": "2-practicas/02-una-cnn.md, paso 3"
+    },
+    {
+      "description": "La CNN está comparada con la red de la semana 03 en tus recortes",
+      "command": "uv run python -c \"\nimport json\nr = json.load(open('output/cnn_crops.json')); p = json.load(open('output/classifier.json'))\nassert r['flat'] == p['best']['accuracy'] and r['baseline'] == p['baseline'] and 0 <= r['cnn'] <= 1\n\"",
+      "hint": "2-practicas/02-una-cnn.md, paso 4"
+    },
+    {
+      "description": "raw_output.py entrega cajas repetidas de photos/bus.jpg",
+      "command": "uv run python -c \"\nimport cv2\nfrom raw_output import load_network, raw_predictions\nn, _ = load_network(); b, s, c = raw_predictions(n, cv2.imread('photos/bus.jpg'), 0.25)\nassert b.shape == (len(s), 4) and len(s) == len(c) > 20 and s.min() >= 0.25\n\"",
+      "hint": "2-practicas/03-la-salida-del-detector.md, paso 1"
+    },
+    {
+      "description": "boxes.py, test_boxes.py y nms_compare.py no tienen TODO pendientes",
+      "command": "for f in boxes.py test_boxes.py nms_compare.py; do test -f $f && ! grep -qE 'TODO|NotImplementedError' $f || exit 1; done",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "description": "Las pruebas de boxes.py pasan",
+      "command": "uv run python test_boxes.py",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "description": "iou_matrix coincide con torchvision",
+      "command": "uv run python -c \"\nimport numpy as np, torch\nfrom torchvision import ops\nr = np.random.default_rng(4)\nxy = r.uniform(0, 80, (120, 2)); b = np.hstack([xy, xy + r.uniform(5, 40, (120, 2))]); s = r.permutation(120) / 120; c = r.integers(0, 3, 120)\nT = torch.from_numpy\nfrom boxes import iou_matrix\nassert np.allclose(iou_matrix(b[:50], b[50:]), ops.box_iou(T(b[:50]), T(b[50:])).numpy())\nassert iou_matrix([(3, 3, 3, 3)], [(3, 3, 3, 3)])[0, 0] == 0\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 1)"
+    },
+    {
+      "description": "nms coincide con torchvision en tres umbrales",
+      "command": "uv run python -c \"\nimport numpy as np, torch\nfrom torchvision import ops\nr = np.random.default_rng(4)\nxy = r.uniform(0, 80, (120, 2)); b = np.hstack([xy, xy + r.uniform(5, 40, (120, 2))]); s = r.permutation(120) / 120; c = r.integers(0, 3, 120)\nT = torch.from_numpy\nfrom boxes import nms\nfor t in (0.1, 0.5, 0.8):\n    assert list(nms(b, s, t)) == ops.nms(T(b), T(s), t).tolist()\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 2)"
+    },
+    {
+      "description": "nms_by_class coincide con torchvision",
+      "command": "uv run python -c \"\nimport numpy as np, torch\nfrom torchvision import ops\nr = np.random.default_rng(4)\nxy = r.uniform(0, 80, (120, 2)); b = np.hstack([xy, xy + r.uniform(5, 40, (120, 2))]); s = r.permutation(120) / 120; c = r.integers(0, 3, 120)\nT = torch.from_numpy\nfrom boxes import nms_by_class\nfor t in (0.1, 0.5, 0.8):\n    assert list(nms_by_class(b, s, c, t)) == ops.batched_nms(T(b), T(s), T(c), t).tolist()\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 3)"
+    },
+    {
+      "description": "test_boxes.py detecta una IoU que no trata las cajas separadas",
+      "command": "uv run python -c \"\nimport runpy, boxes\nimport numpy as np\nrunpy.run_path('test_boxes.py')\ngood = boxes.iou_matrix\ndef broken(a, b):\n    m = good(a, b)\n    for i, p in enumerate(np.reshape(a, (-1, 4))):\n        for j, q in enumerate(np.reshape(b, (-1, 4))):\n            if min(p[2], q[2]) < max(p[0], q[0]) and min(p[3], q[3]) < max(p[1], q[1]):\n                m[i, j] = 0.5\n    return m\nboxes.iou_matrix = broken\ntry:\n    runpy.run_path('test_boxes.py')\nexcept AssertionError:\n    raise SystemExit(0)\nraise SystemExit(1)\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 4 a)"
+    },
+    {
+      "description": "test_boxes.py detecta un NMS que ignora la confianza, no borra o borra de más",
+      "command": "uv run python -c \"\nimport runpy, boxes\nrunpy.run_path('test_boxes.py')\ngood = boxes.nms\ndef by_position(b, s, threshold=0.5):\n    return good(b, [-i for i in range(len(s))], threshold)\ndef keep_all(b, s, threshold=0.5):\n    return sorted(range(len(s)), key=lambda i: -s[i])\ndef keep_one(b, s, threshold=0.5):\n    return keep_all(b, s)[:1]\nfor broken in (by_position, keep_all, keep_one):\n    boxes.nms = broken\n    try:\n        runpy.run_path('test_boxes.py')\n    except AssertionError:\n        continue\n    raise SystemExit(1)\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 4 b y c)"
+    },
+    {
+      "description": "test_boxes.py detecta un NMS que mezcla clases",
+      "command": "uv run python -c \"\nimport runpy, boxes\nimport numpy as np\nrunpy.run_path('test_boxes.py')\nboxes.nms_by_class = lambda b, s, c, threshold=0.5: boxes.nms(b, s, threshold)\ntry:\n    runpy.run_path('test_boxes.py')\nexcept AssertionError:\n    raise SystemExit(0)\nraise SystemExit(1)\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 4 d)"
+    },
+    {
+      "description": "nms_compare.py elige las mismas cajas que torchvision en todas tus fotos",
+      "command": "rm -f output/nms.json; uv run python nms_compare.py && uv run python -c \"\nimport json\nfrom pathlib import Path\nfrom detect import find_images\nr = json.load(open('output/nms.json'))['images']\nassert [i['file'] for i in r] == ['bus.jpg'] + [p.name for p in find_images(Path('photos/domain'))]\nassert all(i['match'] is True and i['after'] <= i['before'] for i in r) and r[0]['after'] < r[0]['before']\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 5)"
+    },
+    {
+      "description": "boxes_report.md no tiene ningún PENDIENTE",
+      "command": "test -f boxes_report.md && ! grep -q PENDIENTE boxes_report.md",
+      "hint": "3-proyecto/README.md, paso 4"
+    }
+  ]
+}
