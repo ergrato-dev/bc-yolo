@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" role="img" aria-labelledby="title">
+<title id="title">Curvas de tres entrenamientos. En el primero las pérdidas bajan y la nota sube hasta 0,9. En el segundo las pérdidas bajan poco y la nota sigue en 0. En el tercero las pérdidas saltan y la nota cae a 0</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<rect width="960" height="370" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="36" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">Tres entrenamientos reales de 30 épocas</text>
+<text x="175" y="76" fill="#3fb950" font-size="17" font-weight="600" text-anchor="middle">Aprende bien</text>
+<path d="M50 95 V250 H305" stroke="#30363d" stroke-width="2" fill="none"/>
+<polyline points="50.0,165.4 58.6,171.9 67.2,187.7 75.9,191.2 84.5,201.3 93.1,203.9 101.7,210.7 110.3,208.2 119.0,211.1 127.6,216.3 136.2,219.1 144.8,213.2 153.4,218.6 162.1,223.5 170.7,227.3 179.3,227.6 187.9,226.1 196.6,228.6 205.2,231.4 213.8,227.8 222.4,229.6 231.0,229.5 239.7,232.4 248.3,231.6 256.9,232.8 265.5,233.4 274.1,234.5 282.8,232.6 291.4,234.6 300.0,233.6" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+<polyline points="50.0,177.6 58.6,175.7 67.2,175.2 75.9,182.6 84.5,187.5 93.1,190.8 101.7,195.9 110.3,199.0 119.0,203.8 127.6,208.0 136.2,212.7 144.8,217.6 153.4,221.3 162.1,221.8 170.7,224.6 179.3,225.1 187.9,226.7 196.6,226.9 205.2,228.0 213.8,229.5 222.4,231.2 231.0,234.1 239.7,235.0 248.3,235.8 256.9,236.3 265.5,236.8 274.1,237.1 282.8,237.4 291.4,237.4 300.0,237.8" fill="none" stroke="#d29922" stroke-width="2.5" stroke-dasharray="6 4"/>
+<polyline points="50.0,211.5 58.6,214.3 67.2,205.9 75.9,191.1 84.5,176.2 93.1,155.2 101.7,149.1 110.3,146.5 119.0,137.1 127.6,119.4 136.2,120.2 144.8,120.3 153.4,120.8 162.1,119.8 170.7,118.9 179.3,116.2 187.9,114.3 196.6,116.5 205.2,116.9 213.8,117.2 222.4,116.8 231.0,113.6 239.7,112.9 248.3,112.9 256.9,112.9 265.5,112.7 274.1,114.3 282.8,115.1 291.4,115.1 300.0,114.6" fill="none" stroke="#3fb950" stroke-width="2.5"/>
+<text x="50" y="270" fill="#9aa4af" font-size="13" text-anchor="middle">1</text>
+<text x="300" y="270" fill="#9aa4af" font-size="13" text-anchor="middle">30</text>
+<text x="175" y="270" fill="#9aa4af" font-size="13" text-anchor="middle">época</text>
+<text x="485" y="76" fill="#d29922" font-size="17" font-weight="600" text-anchor="middle">Le falta mucho</text>
+<path d="M360 95 V250 H615" stroke="#30363d" stroke-width="2" fill="none"/>
+<polyline points="360.0,157.7 368.6,151.6 377.2,162.1 385.9,163.3 394.5,164.0 403.1,165.3 411.7,168.7 420.3,158.4 429.0,170.8 437.6,174.7 446.2,178.3 454.8,164.7 463.4,176.2 472.1,184.9 480.7,187.4 489.3,190.0 497.9,184.1 506.6,188.2 515.2,195.8 523.8,183.2 532.4,184.4 541.0,186.4 549.7,184.5 558.3,183.9 566.9,185.9 575.5,188.1 584.1,191.0 592.8,183.1 601.4,178.7 610.0,185.5" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+<polyline points="360.0,154.6 368.6,154.6 377.2,154.7 385.9,154.8 394.5,154.8 403.1,155.0 411.7,155.1 420.3,155.2 429.0,155.3 437.6,155.5 446.2,155.7 454.8,155.8 463.4,156.0 472.1,156.2 480.7,156.5 489.3,156.7 497.9,157.0 506.6,157.2 515.2,157.5 523.8,157.7 532.4,157.9 541.0,158.1 549.7,158.3 558.3,158.9 566.9,159.2 575.5,159.5 584.1,159.8 592.8,160.4 601.4,161.4 610.0,163.1" fill="none" stroke="#d29922" stroke-width="2.5" stroke-dasharray="6 4"/>
+<polyline points="360.0,250.0 368.6,250.0 377.2,250.0 385.9,250.0 394.5,250.0 403.1,250.0 411.7,250.0 420.3,250.0 429.0,250.0 437.6,250.0 446.2,250.0 454.8,250.0 463.4,250.0 472.1,250.0 480.7,250.0 489.3,250.0 497.9,250.0 506.6,250.0 515.2,250.0 523.8,250.0 532.4,250.0 541.0,250.0 549.7,250.0 558.3,249.9 566.9,249.9 575.5,249.8 584.1,249.8 592.8,249.8 601.4,249.8 610.0,249.8" fill="none" stroke="#3fb950" stroke-width="2.5"/>
+<text x="360" y="270" fill="#9aa4af" font-size="13" text-anchor="middle">1</text>
+<text x="610" y="270" fill="#9aa4af" font-size="13" text-anchor="middle">30</text>
+<text x="485" y="270" fill="#9aa4af" font-size="13" text-anchor="middle">época</text>
+<text x="795" y="76" fill="#f85149" font-size="17" font-weight="600" text-anchor="middle">Tasa demasiado alta</text>
+<path d="M670 95 V250 H925" stroke="#30363d" stroke-width="2" fill="none"/>
+<polyline points="670.0,167.2 678.6,171.7 687.2,161.2" fill="none" stroke="#58a6ff" stroke-width="2.5"/><polyline points="747.6,140.7 756.2,145.1 764.8,165.5" fill="none" stroke="#58a6ff" stroke-width="2.5"/><polyline points="782.1,108.5 790.7,114.7" fill="none" stroke="#58a6ff" stroke-width="2.5"/><circle cx="816.6" cy="138.4" r="2.5" fill="#58a6ff"/><polyline points="851.0,137.1 859.7,147.3 868.3,139.1 876.9,113.4 885.5,135.5 894.1,156.6 902.8,183.5 911.4,158.4 920.0,164.8" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+<circle cx="670.0" cy="157.7" r="2.5" fill="#d29922"/><circle cx="713.1" cy="250.0" r="2.5" fill="#d29922"/><polyline points="739.0,250.0 747.6,250.0 756.2,250.0" fill="none" stroke="#d29922" stroke-width="2.5" stroke-dasharray="6 4"/><polyline points="799.3,250.0 807.9,250.0 816.6,250.0 825.2,250.0 833.8,250.0 842.4,250.0 851.0,250.0 859.7,250.0 868.3,250.0 876.9,250.0 885.5,250.0 894.1,248.0 902.8,233.7 911.4,249.9 920.0,249.5" fill="none" stroke="#d29922" stroke-width="2.5" stroke-dasharray="6 4"/>
+<polyline points="670.0,247.4 678.6,250.0 687.2,250.0 695.9,250.0 704.5,250.0 713.1,250.0 721.7,250.0 730.3,250.0 739.0,250.0 747.6,250.0 756.2,250.0 764.8,250.0 773.4,250.0 782.1,250.0 790.7,250.0 799.3,250.0 807.9,250.0 816.6,250.0 825.2,250.0 833.8,250.0 842.4,250.0 851.0,250.0 859.7,250.0 868.3,250.0 876.9,250.0 885.5,250.0 894.1,250.0 902.8,250.0 911.4,250.0 920.0,250.0" fill="none" stroke="#3fb950" stroke-width="2.5"/>
+<text x="670" y="270" fill="#9aa4af" font-size="13" text-anchor="middle">1</text>
+<text x="920" y="270" fill="#9aa4af" font-size="13" text-anchor="middle">30</text>
+<text x="795" y="270" fill="#9aa4af" font-size="13" text-anchor="middle">época</text>
+<path d="M160 310 H200" stroke="#58a6ff" stroke-width="2.5"/><path d="M400 310 H440" stroke="#d29922" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M640 310 H680" stroke="#3fb950" stroke-width="2.5"/>
+<text x="208" y="315" fill="#9aa4af" font-size="15" text-anchor="start">pérdida en train</text>
+<text x="448" y="315" fill="#9aa4af" font-size="15" text-anchor="start">pérdida en val</text>
+<text x="688" y="315" fill="#9aa4af" font-size="15" text-anchor="start">nota, de 0 a 1</text>
+<text x="480" y="350" fill="#9aa4af" font-size="13" text-anchor="middle">Pérdida de clase, de 0 a 8. Lo que supera 8 no se dibuja</text>
+</g>
+</svg>

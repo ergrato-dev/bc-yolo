@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="title">
+<title id="title">Las primeras partes de yolo26n se copian a tu modelo. La última, que daba 80 confianzas, se reemplaza por una de 3 que empieza de cero</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<rect width="960" height="380" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="38" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">Se copia casi todo y se reemplaza el final</text>
+<text x="110" y="103" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">yolo26n.pt</text>
+<text x="110" y="125" fill="#9aa4af" font-size="14" text-anchor="middle">80 clases de COCO</text>
+<text x="110" y="263" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">Tu modelo</text>
+<text x="110" y="285" fill="#9aa4af" font-size="14" text-anchor="middle">3 clases tuyas</text>
+<rect x="220" y="75" width="160" height="70" fill="none" stroke="#58a6ff" stroke-width="2" rx="8"/>
+<text x="300" y="116" fill="#e6edf3" font-size="15" text-anchor="middle">Bordes y manchas</text>
+<path d="M300 150 V228" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="220" y="235" width="160" height="70" fill="none" stroke="#58a6ff" stroke-width="2" rx="8"/>
+<text x="300" y="276" fill="#e6edf3" font-size="15" text-anchor="middle">Bordes y manchas</text>
+<rect x="400" y="75" width="160" height="70" fill="none" stroke="#58a6ff" stroke-width="2" rx="8"/>
+<text x="480" y="116" fill="#e6edf3" font-size="15" text-anchor="middle">Formas y partes</text>
+<path d="M480 150 V228" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="400" y="235" width="160" height="70" fill="none" stroke="#58a6ff" stroke-width="2" rx="8"/>
+<text x="480" y="276" fill="#e6edf3" font-size="15" text-anchor="middle">Formas y partes</text>
+<rect x="580" y="75" width="160" height="70" fill="none" stroke="#58a6ff" stroke-width="2" rx="8"/>
+<text x="660" y="116" fill="#e6edf3" font-size="15" text-anchor="middle">Dónde hay objetos</text>
+<path d="M660 150 V228" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="580" y="235" width="160" height="70" fill="none" stroke="#58a6ff" stroke-width="2" rx="8"/>
+<text x="660" y="276" fill="#e6edf3" font-size="15" text-anchor="middle">Dónde hay objetos</text>
+<rect x="760" y="75" width="160" height="70" fill="none" stroke="#9aa4af" stroke-width="2" rx="8"/>
+<text x="840" y="116" fill="#e6edf3" font-size="15" text-anchor="middle">80 confianzas</text>
+<rect x="760" y="235" width="160" height="70" fill="none" stroke="#d29922" stroke-width="2" rx="8"/>
+<text x="840" y="276" fill="#e6edf3" font-size="15" text-anchor="middle">3 confianzas</text>
+<text x="840" y="195" fill="#d29922" font-size="14" text-anchor="middle">no encaja: de cero</text>
+<text x="480" y="350" fill="#9aa4af" font-size="15" text-anchor="middle">696 grupos de números copiados y 12 que empiezan de nuevo</text>
+</g>
+</svg>

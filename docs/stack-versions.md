@@ -17,6 +17,7 @@
 | ultralytics | 8.4.248 | 2026-12-18 |
 | torch (CPU) | 2.16.0 | 2026-12-17 |
 | torchvision (CPU) | 0.29.2 | 2026-10-28 |
+| torch y torchvision (CUDA 13.2, solo en Colab) | 2.16.0 y 0.29.2 | 2026-12-17 y 2026-10-28 |
 | opencv-python | 5.1.0.95 | 2026-11-17 |
 | numpy | 2.5.5 | 2026-11-15 |
 | pillow | 13.0.0 | 2026-10-16 |

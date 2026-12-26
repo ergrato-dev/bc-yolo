@@ -16,7 +16,7 @@
 | Semana | Tema | Contenido | Entrega del proyecto |
 |:--:|---|---|---|
 | 05 | Captura, privacidad y etiquetado | Label Studio en Docker, formato YOLO, particiones sin fuga | Dataset v1 con guía de etiquetado |
-| 06 | Transfer learning y primer entrenamiento | Entrenar en Colab, leer curvas, reanudar tras un corte; anexo opcional de RunPod | Modelo v1 reproducible |
+| 06 | Transfer learning y primer entrenamiento | Entrenar en Colab, leer curvas, reanudar tras un corte; anexo opcional de Runpod | Modelo v1 reproducible |
 | 07 | Métricas y análisis de errores | Precision, recall, AP y mAP calculados a mano; elección del umbral | Informe de errores del modelo v1 |
 | 08 | Arquitectura de YOLO | Backbone, neck, head, pérdida y asignación; mini-detector en PyTorch | Comparación entre nano y small |
 
@@ -45,7 +45,7 @@
 | 06-11 | Google Colab para entrenar; lo demás, en el equipo propio | GPU gratuita, sin garantía de disponibilidad y con sesiones que se cortan |
 | 12-16 | Equipo propio con Docker | Colab no sirve para montar servicios |
 
-RunPod se explica como anexo opcional de pago. Ninguna entrega lo exige.
+Runpod se explica como anexo opcional de pago. Ninguna entrega lo exige.
 
 ## Fuera de alcance
 

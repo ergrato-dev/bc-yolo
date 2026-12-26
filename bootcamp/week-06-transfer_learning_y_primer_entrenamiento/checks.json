@@ -1,0 +1,81 @@
+{
+  "week": "06",
+  "title": "Transfer learning y primer entrenamiento",
+  "checks": [
+    {
+      "description": "En tus ensayos, partir de yolo26n supera a empezar de cero",
+      "command": "uv run python -c \"\nimport csv\ndef best(n):\n    return max(float(r['metrics/mAP50-95(B)']) for r in csv.DictReader(open(f'runs/try/{n}/results.csv')))\nassert best('pretrained') > best('scratch')\n\"",
+      "hint": "2-practicas/02-comparar-puntos-de-partida.md, paso 1"
+    },
+    {
+      "description": "El ensayo cortado se reanudó y tiene sus 12 épocas, sin repetir ninguna",
+      "command": "uv run python -c \"\nimport csv\nassert [int(r['epoch']) for r in csv.DictReader(open('runs/try/cut/results.csv'))] == list(range(1, 13))\n\"",
+      "hint": "2-practicas/03-cortar-y-reanudar.md, paso 3"
+    },
+    {
+      "description": "El entorno de Colab usa las mismas versiones que tu equipo",
+      "command": "uv run python -c \"\nimport tomllib\na, b = (tomllib.load(open(p, 'rb'))['project']['dependencies'] for p in ('pyproject.toml', 'colab/pyproject.toml'))\nassert set(b) <= set(a) and len(b) >= 6\nassert any(p['name'] == 'torch' and p['version'] == '2.16.0' for p in tomllib.load(open('colab/uv.lock', 'rb'))['package'])\n\"",
+      "hint": "2-practicas/04-preparar-colab.md, paso 1"
+    },
+    {
+      "description": "train.py no tiene TODO pendientes",
+      "command": "test -f train.py && ! grep -qE 'TODO|NotImplementedError' train.py",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "description": "load_dataset acepta tu dataset y rechaza uno alterado",
+      "command": "uv run python -c \"\nimport train\nassert train.load_dataset('v1')['version'] == 'v1'\ntrain.fingerprint = lambda folder: 'otra'\ntry:\n    train.load_dataset('v1')\nexcept SystemExit as error:\n    assert error.code not in (None, 0)\nelse:\n    raise AssertionError\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 1)"
+    },
+    {
+      "description": "next_step distingue empezar, reanudar y terminado",
+      "command": "uv run python -c \"\nimport tempfile\nfrom pathlib import Path\nimport torch\nfrom train import next_step\np = Path(tempfile.mkdtemp()) / 'last.pt'\nassert next_step(p) == 'start'\nfor epoch, step in ((0, 'resume'), (41, 'resume'), (-1, 'finished')):\n    torch.save({'epoch': epoch}, p)\n    assert next_step(p) == step\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 2)"
+    },
+    {
+      "description": "read_history y best_row leen las épocas y eligen la mejor",
+      "command": "uv run python -c \"\nimport tempfile\nfrom pathlib import Path\nfrom train import best_row, read_history\np = Path(tempfile.mkdtemp()) / 'results.csv'\np.write_text('epoch,time,train/box_loss,train/cls_loss,metrics/mAP50(B),metrics/mAP50-95(B),val/box_loss,val/cls_loss\\n1,9,5,6,0.9,0.2,7,8\\n2,9,4,5,0.8,0.5,6,7\\n3,9,3,4,0.7,0.5,5,6\\n4,9,2,3,0.95,0.4,4,5\\n')\nh = read_history(p)\nassert h[0] == {'epoch': 1, 'train_box': 5.0, 'train_cls': 6.0, 'val_box': 7.0, 'val_cls': 8.0, 'map50': 0.9, 'map50_95': 0.2}\nassert len(h) == 4 and best_row(h) == h[2]\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 3 y 4)"
+    },
+    {
+      "description": "El modelo v1 se entrenó con tu dataset v1 y partió de yolo26n",
+      "command": "uv run python -c \"\nimport json\nm, d = json.load(open('model_v1.json')), json.load(open('dataset_v1.json'))\nassert m['dataset']['sha256'] == d['sha256']\nassert m['base']['sha256'] == '9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef'\n\"",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "description": "models/v1.pt es el archivo que registra model_v1.json",
+      "command": "uv run python -c \"\nimport hashlib, json\nassert hashlib.sha256(open('models/v1.pt', 'rb').read()).hexdigest() == json.load(open('model_v1.json'))['weights_sha256']\n\"",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "description": "model_v1.json coincide con las curvas de runs/v1, con 30 épocas o más",
+      "command": "uv run python -c \"\nimport json\nfrom pathlib import Path\nfrom train import best_row, read_history\nm = json.load(open('model_v1.json')); h = read_history(Path('runs/v1/results.csv'))\nassert len(h) == m['epochs_run'] >= 30 and best_row(h) == m['best'] and h[0] == m['first']\n\"",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "description": "El modelo aprendió: su mejor época supera a la primera",
+      "command": "uv run python -c \"\nimport json\nm = json.load(open('model_v1.json'))\nassert m['best']['map50_95'] > m['first']['map50_95'] and m['last']['train_cls'] < m['first']['train_cls']\n\"",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "description": "models/v1.pt detecta tus clases, en orden",
+      "command": "uv run python -c \"\nfrom ultralytics import YOLO\nfrom classifier import read_classes\nassert list(YOLO('models/v1.pt').names.values()) == read_classes()\n\"",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "description": "detect.py acepta --model",
+      "command": "uv run python detect.py --help | grep -q -- --model",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "description": "Git ignora los pesos, los entrenamientos y el paquete para Colab",
+      "command": "git check-ignore -q models/v1.pt && git check-ignore -q runs/v1/x.jpg && git check-ignore -q output/vision-v1.zip && git ls-files --error-unmatch model_v1.json train.py colab/uv.lock && test -z \"$(git ls-files models runs output)\"",
+      "hint": "3-proyecto/README.md, paso 7"
+    },
+    {
+      "description": "training_report.md no tiene ningún PENDIENTE",
+      "command": "test -f training_report.md && ! grep -q PENDIENTE training_report.md",
+      "hint": "3-proyecto/README.md, paso 6"
+    }
+  ]
+}

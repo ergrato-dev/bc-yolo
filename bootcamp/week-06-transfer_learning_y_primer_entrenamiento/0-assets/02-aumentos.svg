@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 335" role="img" aria-labelledby="title">
+<title id="title">Una foto de una taza y cuatro variaciones: reflejada, con otro color, más pequeña y corrida, y unida con otras tres en un mosaico. La caja sigue siempre a la taza</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<rect width="960" height="335" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="38" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">La misma foto, distinta en cada época</text>
+<rect x="30" y="70" width="160" height="160" fill="#5b4636"/>
+<text x="110" y="260" fill="#9aa4af" font-size="15" text-anchor="middle">Original</text>
+<rect x="210" y="70" width="160" height="160" fill="#5b4636"/>
+<text x="290" y="260" fill="#9aa4af" font-size="15" text-anchor="middle">Reflejo</text>
+<rect x="390" y="70" width="160" height="160" fill="#2f4a63"/>
+<text x="470" y="260" fill="#9aa4af" font-size="15" text-anchor="middle">Color</text>
+<rect x="570" y="70" width="160" height="160" fill="#5b4636"/>
+<text x="650" y="260" fill="#9aa4af" font-size="15" text-anchor="middle">Tamaño y posición</text>
+<g transform="translate(90 130) scale(1.2 1.2)"><rect x="-25" y="-25" width="38" height="50" fill="#e6edf3"/><path d="M13 -13 A13 13 0 0 1 13 13" stroke="#e6edf3" stroke-width="7" fill="none"/></g>
+<rect x="57" y="97" width="70" height="66" fill="none" stroke="#3fb950" stroke-width="3"/>
+<g transform="translate(310 130) scale(-1.2 1.2)"><rect x="-25" y="-25" width="38" height="50" fill="#e6edf3"/><path d="M13 -13 A13 13 0 0 1 13 13" stroke="#e6edf3" stroke-width="7" fill="none"/></g>
+<rect x="273" y="97" width="70" height="66" fill="none" stroke="#3fb950" stroke-width="3"/>
+<g transform="translate(450 130) scale(1.2 1.2)"><rect x="-25" y="-25" width="38" height="50" fill="#c9b458"/><path d="M13 -13 A13 13 0 0 1 13 13" stroke="#c9b458" stroke-width="7" fill="none"/></g>
+<rect x="417" y="97" width="70" height="66" fill="none" stroke="#3fb950" stroke-width="3"/>
+<g transform="translate(680 185) scale(0.7 0.7)"><rect x="-25" y="-25" width="38" height="50" fill="#e6edf3"/><path d="M13 -13 A13 13 0 0 1 13 13" stroke="#e6edf3" stroke-width="7" fill="none"/></g>
+<rect x="660" y="165" width="42" height="40" fill="none" stroke="#3fb950" stroke-width="3"/>
+<rect x="750" y="70" width="80" height="80" fill="#5b4636"/><rect x="830" y="70" width="80" height="80" fill="#2f4a63"/><rect x="750" y="150" width="80" height="80" fill="#3d5a3d"/><rect x="830" y="150" width="80" height="80" fill="#5a3d55"/>
+<g transform="translate(790 110) scale(0.7 0.7)"><rect x="-25" y="-25" width="38" height="50" fill="#e6edf3"/><path d="M13 -13 A13 13 0 0 1 13 13" stroke="#e6edf3" stroke-width="7" fill="none"/></g>
+<rect x="770" y="90" width="42" height="40" fill="none" stroke="#3fb950" stroke-width="3"/>
+<g transform="translate(870 110) scale(0.6 0.6)"><rect x="-25" y="-25" width="38" height="50" fill="#c9b458"/><path d="M13 -13 A13 13 0 0 1 13 13" stroke="#c9b458" stroke-width="7" fill="none"/></g>
+<rect x="853" y="93" width="37" height="34" fill="none" stroke="#3fb950" stroke-width="3"/>
+<g transform="translate(790 190) scale(0.5 0.5)"><rect x="-25" y="-25" width="38" height="50" fill="#e6edf3"/><path d="M13 -13 A13 13 0 0 1 13 13" stroke="#e6edf3" stroke-width="7" fill="none"/></g>
+<rect x="776" y="176" width="30" height="28" fill="none" stroke="#3fb950" stroke-width="3"/>
+<g transform="translate(872 192) scale(0.8 0.8)"><rect x="-25" y="-25" width="38" height="50" fill="#e6edf3"/><path d="M13 -13 A13 13 0 0 1 13 13" stroke="#e6edf3" stroke-width="7" fill="none"/></g>
+<rect x="850" y="170" width="48" height="44" fill="none" stroke="#3fb950" stroke-width="3"/>
+<text x="830" y="260" fill="#9aa4af" font-size="15" text-anchor="middle">Mosaico</text>
+<text x="480" y="310" fill="#9aa4af" font-size="15" text-anchor="middle">La caja se mueve junto con el objeto. En val no se altera nada</text>
+</g>
+</svg>

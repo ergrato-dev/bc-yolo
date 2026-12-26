@@ -1,0 +1,19 @@
+[project]
+name = "vision-train"
+version = "0.1.0"
+description = "Entorno de entrenamiento con GPU: las mismas versiones que tu equipo"
+requires-python = "==3.13.*"
+dependencies = [
+    "numpy==2.5.5",
+    "opencv-python==5.1.0.95",
+    "pillow==13.0.0",
+    "torch==2.16.0",
+    "torchvision==0.29.2",
+    "ultralytics==8.4.248",
+]
+
+[tool.uv]
+exclude-newer = "2026-12-19T00:00:00Z"
+package = false
+# Solo Linux de 64 bits: es lo que usan Colab y RunPod.
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]

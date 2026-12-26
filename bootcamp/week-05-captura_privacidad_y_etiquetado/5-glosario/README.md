@@ -44,4 +44,4 @@
 
 | ← Anterior | Siguiente → |
 |:---|---:|
-| [Webgrafía — Semana 05](../4-recursos/webgrafia/README.md) | [Bootcamp YOLO con Python — Índice de semanas](../../README.md) |
+| [Webgrafía — Semana 05](../4-recursos/webgrafia/README.md) | [Semana 06 — Transfer learning y primer entrenamiento](../../week-06-transfer_learning_y_primer_entrenamiento/README.md) |
