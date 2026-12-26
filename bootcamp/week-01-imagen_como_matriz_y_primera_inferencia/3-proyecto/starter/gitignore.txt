@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+# Fotos, resultados y pesos no van a git: pesan y pueden contener datos personales.
+photos/
+output/
+models/
+runs/

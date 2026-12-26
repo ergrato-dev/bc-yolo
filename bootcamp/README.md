@@ -1,0 +1,46 @@
+# Bootcamp YOLO con Python — Índice de semanas
+
+16 semanas · 10 h/semana · 160 horas. ✅ publicada, ⬜ pendiente. Las semanas sin publicar no llevan
+enlace.
+
+## Fase 1 — Fundamentos (01-04, 40 h)
+
+| Semana | Tema | Estado |
+|:--:|---|:--:|
+| [01](week-01-imagen_como_matriz_y_primera_inferencia/README.md) | [La imagen como matriz y tu primera inferencia](week-01-imagen_como_matriz_y_primera_inferencia/README.md) | ✅ |
+| 02 | OpenCV, geometría y video | ⬜ |
+| 03 | Redes neuronales con PyTorch | ⬜ |
+| 04 | CNN y detección por dentro | ⬜ |
+
+## Fase 2 — Datos y entrenamiento (05-08, 40 h)
+
+| Semana | Tema | Estado |
+|:--:|---|:--:|
+| 05 | Captura, privacidad y etiquetado | ⬜ |
+| 06 | Transfer learning y primer entrenamiento | ⬜ |
+| 07 | Métricas y análisis de errores | ⬜ |
+| 08 | Arquitectura de YOLO | ⬜ |
+
+## Fase 3 — Nivel avanzado (09-12, 40 h)
+
+| Semana | Tema | Estado |
+|:--:|---|:--:|
+| 09 | Aumento de datos, hiperparámetros y experimentos | ⬜ |
+| 10 | Mejorar los datos | ⬜ |
+| 11 | Segmentación, pose, cajas orientadas y transformers | ⬜ |
+| 12 | Tracking y analítica de video | ⬜ |
+
+## Fase 4 — Producción (13-16, 40 h)
+
+| Semana | Tema | Estado |
+|:--:|---|:--:|
+| 13 | ONNX, cuantización y rendimiento | ⬜ |
+| 14 | Servicio completo | ⬜ |
+| 15 | MLOps y seguridad | ⬜ |
+| 16 | Capstone | ⬜ |
+
+---
+
+| ← Anterior | Siguiente → |
+|:---|---:|
+| [Versiones del stack](../docs/stack-versions.md) | [Semana 01 — La imagen como matriz y tu primera inferencia](week-01-imagen_como_matriz_y_primera_inferencia/README.md) |

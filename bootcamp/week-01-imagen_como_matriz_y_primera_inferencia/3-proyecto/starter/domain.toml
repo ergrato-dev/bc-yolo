@@ -1,0 +1,19 @@
+# Ficha del dominio. Copia este archivo a ~/code/vision/domain.toml
+# TODO 1: reemplaza cada "PENDIENTE" con los datos del dominio que te asignó tu instructor.
+
+name = "PENDIENTE"            # nombre corto del dominio
+user = "PENDIENTE"            # quién va a usar el sistema
+problem = "PENDIENTE"         # qué decide esa persona con las detecciones
+photo_source = "PENDIENTE"    # de dónde salen tus fotos y con qué permiso
+privacy_risk = "PENDIENTE"    # qué dato personal podría aparecer y cómo lo evitas
+license = "AGPL-3.0-only"
+
+# Un bloque [[classes]] por cada objeto que el sistema debe encontrar (entre 2 y 5).
+# coco_name es el nombre en inglés de esa clase en COCO, o "" si COCO no la tiene.
+[[classes]]
+name = "PENDIENTE"
+coco_name = ""
+
+[[classes]]
+name = "PENDIENTE"
+coco_name = ""

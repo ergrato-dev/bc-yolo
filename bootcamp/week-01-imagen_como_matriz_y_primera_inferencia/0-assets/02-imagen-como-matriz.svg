@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title">
+<title id="title">Una cuadrícula de 4 filas por 6 columnas con el origen arriba a la izquierda, x hacia la derecha e y hacia abajo. El píxel de fila 2 y columna 4 está resaltado y se abre en tres valores: azul 200, verde 196 y rojo 201</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<rect width="960" height="430" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="38" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">Primero la fila (y), después la columna (x)</text>
+<text x="125" y="112" fill="#9aa4af" font-size="15" text-anchor="middle">0</text>
+<text x="185" y="112" fill="#9aa4af" font-size="15" text-anchor="middle">1</text>
+<text x="245" y="112" fill="#9aa4af" font-size="15" text-anchor="middle">2</text>
+<text x="305" y="112" fill="#9aa4af" font-size="15" text-anchor="middle">3</text>
+<text x="365" y="112" fill="#9aa4af" font-size="15" text-anchor="middle">4</text>
+<text x="425" y="112" fill="#9aa4af" font-size="15" text-anchor="middle">5</text>
+<text x="78" y="155" fill="#9aa4af" font-size="15" text-anchor="middle">0</text>
+<text x="78" y="215" fill="#9aa4af" font-size="15" text-anchor="middle">1</text>
+<text x="78" y="275" fill="#9aa4af" font-size="15" text-anchor="middle">2</text>
+<text x="78" y="335" fill="#9aa4af" font-size="15" text-anchor="middle">3</text>
+<rect x="95" y="120" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="155" y="120" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="215" y="120" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="275" y="120" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="335" y="120" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="395" y="120" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="95" y="180" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="155" y="180" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="215" y="180" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="275" y="180" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="335" y="180" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="395" y="180" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="95" y="240" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="155" y="240" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="215" y="240" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="275" y="240" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="395" y="240" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="95" y="300" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="155" y="300" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="215" y="300" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="275" y="300" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="335" y="300" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="395" y="300" width="60" height="60" rx="0" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<path d="M95 84 L450 84" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="335" y="240" width="60" height="60" rx="0" fill="#2b2110" stroke="#d29922" stroke-width="3"/>
+<text x="275" y="74" fill="#58a6ff" font-size="15" text-anchor="middle">x: columnas, hacia la derecha</text>
+<path d="M50 120 L50 358" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text transform="translate(34 240) rotate(-90)" fill="#58a6ff" font-size="15" text-anchor="middle">y: filas, hacia abajo</text>
+<text x="275" y="392" fill="#d29922" font-size="17" font-weight="600" text-anchor="middle">image[2, 4]: fila 2, columna 4</text>
+<path d="M396 270 L556 240" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="570" y="180" width="105" height="100" rx="8" fill="#16243d" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="622" y="207" fill="#58a6ff" font-size="15" font-weight="600" text-anchor="middle">Azul</text>
+<text x="622" y="241" fill="#e6edf3" font-size="24" font-weight="600" text-anchor="middle">200</text>
+<text x="622" y="267" fill="#9aa4af" font-size="13" text-anchor="middle">canal 0</text>
+<rect x="690" y="180" width="105" height="100" rx="8" fill="#12261a" stroke="#3fb950" stroke-width="1.5"/>
+<text x="742" y="207" fill="#3fb950" font-size="15" font-weight="600" text-anchor="middle">Verde</text>
+<text x="742" y="241" fill="#e6edf3" font-size="24" font-weight="600" text-anchor="middle">196</text>
+<text x="742" y="267" fill="#9aa4af" font-size="13" text-anchor="middle">canal 1</text>
+<rect x="810" y="180" width="105" height="100" rx="8" fill="#2d1517" stroke="#f85149" stroke-width="1.5"/>
+<text x="862" y="207" fill="#f85149" font-size="15" font-weight="600" text-anchor="middle">Rojo</text>
+<text x="862" y="241" fill="#e6edf3" font-size="24" font-weight="600" text-anchor="middle">201</text>
+<text x="862" y="267" fill="#9aa4af" font-size="13" text-anchor="middle">canal 2</text>
+<text x="742" y="150" fill="#e6edf3" font-size="17" font-weight="600" text-anchor="middle">Un píxel son tres números</text>
+<text x="742" y="316" fill="#9aa4af" font-size="15" text-anchor="middle">OpenCV los guarda en orden BGR</text>
+<text x="742" y="342" fill="#9aa4af" font-size="15" text-anchor="middle">Cada valor va de 0 a 255</text>
+</g>
+</svg>

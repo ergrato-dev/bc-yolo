@@ -1,0 +1,61 @@
+{
+  "week": "01",
+  "title": "La imagen como matriz y tu primera inferencia",
+  "checks": [
+    {
+      "description": "El entorno coincide con uv.lock",
+      "command": "uv sync --locked --check",
+      "hint": "2-practicas/01-entorno-con-uv.md, paso 5"
+    },
+    {
+      "description": "Ultralytics no envía estadísticas de uso",
+      "command": "uv run python -c \"from ultralytics.utils import SETTINGS; assert SETTINGS['sync'] is False\"",
+      "hint": "2-practicas/01-entorno-con-uv.md, paso 6"
+    },
+    {
+      "description": "El archivo del modelo es el original",
+      "command": "echo \"9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef  models/yolo26n.pt\" | sha256sum --check --status",
+      "hint": "2-practicas/03-primera-deteccion.md, paso 2"
+    },
+    {
+      "description": "domain.toml está completo y declara entre 2 y 5 clases",
+      "command": "! grep -qE 'PENDIENTE|TODO' domain.toml && uv run python -c \"import tomllib; d=tomllib.load(open('domain.toml','rb')); assert 2 <= len(d['classes']) <= 5; assert all(d[k] for k in ('name','user','problem','photo_source','privacy_risk','license')); assert all(c['name'] and 'coco_name' in c for c in d['classes'])\"",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "description": "photos/domain tiene al menos 10 fotos JPG o PNG",
+      "command": "test \"$(find photos/domain -maxdepth 1 -type f \\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \\) | wc -l)\" -ge 10",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "description": "detect.py no tiene TODO pendientes",
+      "command": "test -f detect.py && ! grep -qE 'TODO|NotImplementedError' detect.py",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "description": "detect.py procesa photos/domain sin errores",
+      "command": "uv run python detect.py photos/domain --conf 0.25",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "description": "detections.json tiene una entrada válida por foto",
+      "command": "uv run python -c \"import json, pathlib; r=json.load(open('output/detections.json')); e={p.name for p in pathlib.Path('photos/domain').iterdir() if p.suffix.lower() in {'.jpg','.jpeg','.png'}}; assert {i['file'] for i in r['images']} == e; assert all(i['width'] > 0 and i['height'] > 0 for i in r['images']); assert all(isinstance(d['class_name'], str) and 0.25 <= d['confidence'] <= 1 and len(d['box']) == 4 and all(isinstance(v, int) for v in d['box']) for i in r['images'] for d in i['detections'])\"",
+      "hint": "1-teoria/04-que-devuelve-el-modelo.md, sección 3"
+    },
+    {
+      "description": "output tiene una copia anotada de cada foto",
+      "command": "uv run python -c \"import json, pathlib; r=json.load(open('output/detections.json')); assert r['images'] and all((pathlib.Path('output') / i['file']).is_file() for i in r['images'])\"",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "description": "detect.py rechaza un umbral fuera de 0 a 1",
+      "command": "test -f detect.py && uv run python detect.py photos/domain --conf 1.5; test \"$?\" -eq 2",
+      "hint": "3-proyecto/README.md, paso 4 (TODO 2)"
+    },
+    {
+      "description": "report.md tiene una fila por foto y ningún PENDIENTE",
+      "command": "! grep -q PENDIENTE report.md && uv run python -c \"import json; t=open('report.md', encoding='utf-8').read(); assert all('| ' + i['file'] + ' |' in t for i in json.load(open('output/detections.json'))['images'])\"",
+      "hint": "3-proyecto/README.md, paso 5"
+    }
+  ]
+}

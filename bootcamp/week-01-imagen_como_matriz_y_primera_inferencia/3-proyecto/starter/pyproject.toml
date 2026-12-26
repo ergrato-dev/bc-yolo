@@ -1,0 +1,30 @@
+[project]
+name = "vision"
+version = "0.1.0"
+description = "Sistema de visión por computador del bootcamp bc-yolo"
+requires-python = "==3.13.*"
+license = "AGPL-3.0-only"
+dependencies = [
+    "numpy==2.5.5",
+    "opencv-python==5.1.0.95",
+    "pillow==13.0.0",
+    "torch==2.16.0",
+    "torchvision==0.29.2",
+    "ultralytics==8.4.248",
+]
+
+[tool.uv]
+# Impacto: uv ignora todo lo publicado después de esta fecha. Un paquete
+# comprometido que se suba hoy no puede entrar en tu entorno.
+exclude-newer = "2026-12-19T00:00:00Z"
+
+# Para qué: el PyTorch de PyPI para Linux trae las librerías de CUDA (varios GB).
+# Este índice sirve la variante de CPU, que basta hasta la semana 05.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }

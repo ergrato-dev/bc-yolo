@@ -1,0 +1,14 @@
+<svg width="800" height="200" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" role="img" aria-labelledby="title">
+<title id="title">Bootcamp YOLO con Python, de cero a avanzado: 16 semanas, 160 horas</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<rect width="800" height="200" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="40" y="50" width="150" height="100" rx="4" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="56" y="72" width="58" height="62" rx="0" fill="#16243d" stroke="#58a6ff" stroke-width="3"/>
+<rect x="126" y="90" width="50" height="44" rx="0" fill="#2b2110" stroke="#d29922" stroke-width="3"/>
+<path d="M34 66 V44 H56 M174 44 H196 V66 M196 134 V156 H174 M56 156 H34 V134" stroke="#3fb950" stroke-width="3" fill="none"/>
+<text x="230" y="88" fill="#e6edf3" font-size="40" font-weight="600" text-anchor="start">YOLO con Python</text>
+<text x="230" y="126" fill="#9aa4af" font-size="24" text-anchor="start">Zero to Advanced Bootcamp</text>
+<text x="230" y="158" fill="#58a6ff" font-size="14" text-anchor="start">16 semanas · 160 horas · PyTorch · OpenCV · FastAPI · PostgreSQL · Docker</text>
+</g>
+</svg>

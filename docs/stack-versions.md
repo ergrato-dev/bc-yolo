@@ -1,0 +1,43 @@
+# Versiones del stack
+
+Última revisión: 2026-12-26.
+
+## Reglas
+
+1. Versión exacta. Nunca `latest` ni rangos abiertos.
+2. Publicada hace 7 días o más. Puede ser la más reciente si cumple ese plazo.
+3. Sin avisos de seguridad abiertos en [OSV](https://osv.dev/), o con el aviso analizado aquí.
+
+## Fijadas
+
+| Paquete | Versión | Publicada |
+|---|---|:--:|
+| uv | 0.13.17 | 2026-12-16 |
+| Python | 3.13 | — |
+| ultralytics | 8.4.248 | 2026-12-18 |
+| torch (CPU) | 2.16.0 | 2026-12-17 |
+| torchvision (CPU) | 0.29.2 | 2026-10-28 |
+| opencv-python | 5.1.0.95 | 2026-11-17 |
+| numpy | 2.5.5 | 2026-11-15 |
+| pillow | 13.0.0 | 2026-10-16 |
+
+Probadas juntas en Ubuntu 24.04, con CPU: instalación desde cero e inferencia. Los paquetes
+indirectos están en el `uv.lock` de cada semana.
+
+## Avisos de seguridad abiertos
+
+| Aviso | Paquete | Gravedad | Análisis |
+|---|---|:--:|---|
+| [GHSA-rr9w-vmjp-9cg9](https://osv.dev/vulnerability/GHSA-rr9w-vmjp-9cg9) | pillow 13.0.0 | Moderada | Una división o módulo con `ImageMath` sobre una imagen manipulada puede cerrar el programa. No hay versión corregida al 2026-12-26. El bootcamp no usa `ImageMath`. Se revisa antes de cada semana |
+
+## Modelos
+
+| Archivo | Origen | SHA-256 |
+|---|---|---|
+| `yolo26n.pt` | Ultralytics, release `v8.4.0` de `assets` | `9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef` |
+
+---
+
+| ← Anterior | Siguiente → |
+|:---|---:|
+| [Plan detallado](plan.md) | [Bootcamp YOLO con Python — Índice de semanas](../bootcamp/README.md) |

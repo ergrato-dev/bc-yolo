@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title">
+<title id="title">Una foto pasa por preproceso, modelo, filtro de confianza y postproceso. Con umbral 0,25 el filtro acepta el bus de 0,88 y la persona de 0,66 y descarta la señal de pare de 0,13</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<rect width="960" height="440" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="38" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">El modelo propone, el umbral decide</text>
+<rect x="30" y="80" width="150" height="80" rx="8" fill="#161b22" stroke="#9aa4af" stroke-width="1.5"/>
+<text x="105" y="114" fill="#e6edf3" font-size="17" font-weight="600" text-anchor="middle">Foto</text>
+<text x="105" y="140" fill="#9aa4af" font-size="13" text-anchor="middle">1080 x 810</text>
+<path d="M182 120 L210 120" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="214" y="80" width="150" height="80" rx="8" fill="#16243d" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="289" y="114" fill="#e6edf3" font-size="17" font-weight="600" text-anchor="middle">Preproceso</text>
+<text x="289" y="140" fill="#9aa4af" font-size="13" text-anchor="middle">cinco cambios</text>
+<path d="M366 120 L394 120" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="398" y="80" width="150" height="80" rx="8" fill="#16243d" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="473" y="114" fill="#e6edf3" font-size="17" font-weight="600" text-anchor="middle">Modelo</text>
+<text x="473" y="140" fill="#9aa4af" font-size="13" text-anchor="middle">propone candidatos</text>
+<path d="M550 120 L578 120" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="582" y="80" width="150" height="80" rx="8" fill="#2b2110" stroke="#d29922" stroke-width="1.5"/>
+<text x="657" y="114" fill="#e6edf3" font-size="17" font-weight="600" text-anchor="middle">Filtro</text>
+<text x="657" y="140" fill="#9aa4af" font-size="13" text-anchor="middle">confianza mínima</text>
+<path d="M734 120 L762 120" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="766" y="80" width="150" height="80" rx="8" fill="#16243d" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="841" y="114" fill="#e6edf3" font-size="17" font-weight="600" text-anchor="middle">Postproceso</text>
+<text x="841" y="140" fill="#9aa4af" font-size="13" text-anchor="middle">cajas a tu escala</text>
+
+<text x="480" y="212" fill="#d29922" font-size="15" font-weight="600" text-anchor="middle">Con umbral 0,25 en la foto del bus</text>
+<text x="250" y="260" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="end">bus</text>
+<rect x="270" y="242" width="400" height="26" rx="3" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="270" y="242" width="352" height="26" rx="3" fill="#12261a" stroke="#3fb950" stroke-width="1.5"/>
+<text x="690" y="261" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="start">0,88</text>
+<text x="750" y="261" fill="#3fb950" font-size="15" text-anchor="start">aceptado</text>
+<text x="250" y="316" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="end">person</text>
+<rect x="270" y="298" width="400" height="26" rx="3" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="270" y="298" width="264" height="26" rx="3" fill="#12261a" stroke="#3fb950" stroke-width="1.5"/>
+<text x="690" y="317" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="start">0,66</text>
+<text x="750" y="317" fill="#3fb950" font-size="15" text-anchor="start">aceptado</text>
+<text x="250" y="372" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="end">stop sign</text>
+<rect x="270" y="354" width="400" height="26" rx="3" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="270" y="354" width="52" height="26" rx="3" fill="#2d1517" stroke="#f85149" stroke-width="1.5"/>
+<text x="690" y="373" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="start">0,13</text>
+<text x="750" y="373" fill="#f85149" font-size="15" text-anchor="start">descartado</text>
+<path d="M370 228 V392" stroke="#d29922" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="370" y="414" fill="#d29922" font-size="14" text-anchor="middle">umbral 0,25</text>
+</g>
+</svg>

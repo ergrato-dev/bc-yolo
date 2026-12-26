@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+__pycache__/
+.ruff_cache/
+.env
+
+# Pesos, fotos y resultados no se publican
+*.pt
+*.onnx
+runs/
+photos/
+output/
