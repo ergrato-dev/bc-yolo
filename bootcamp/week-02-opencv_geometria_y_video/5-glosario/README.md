@@ -44,4 +44,4 @@
 
 | ← Anterior | Siguiente → |
 |:---|---:|
-| [Webgrafía — Semana 02](../4-recursos/webgrafia/README.md) | [Bootcamp YOLO con Python — Índice de semanas](../../README.md) |
+| [Webgrafía — Semana 02](../4-recursos/webgrafia/README.md) | [Semana 03 — Redes neuronales con PyTorch](../../week-03-redes_neuronales_con_pytorch/README.md) |

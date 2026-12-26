@@ -1,0 +1,61 @@
+{
+  "week": "03",
+  "title": "Redes neuronales con PyTorch",
+  "checks": [
+    {
+      "description": "Las pruebas de neuron.py pasan",
+      "command": "uv run python test_neuron.py",
+      "hint": "2-practicas/01-una-neurona-a-mano.md, paso 3"
+    },
+    {
+      "description": "El modelo de figuras acierta al menos el 90 % en validación",
+      "command": "uv run python -c \"import torch; from torch.utils.data import DataLoader; from shapes import build_model, evaluate, load_split; s = torch.load('models/shapes.pt', weights_only=True); d, c = load_split('photos/shapes/val'); m = build_model(len(c)); m.load_state_dict(s['weights']); assert s['classes'] == c and evaluate(m, DataLoader(d, batch_size=32))[1] >= 0.9\"",
+      "hint": "2-practicas/03-ciclo-de-entrenamiento.md, paso 4"
+    },
+    {
+      "description": "Cada clase de domain.toml tiene al menos 15 recortes en train y 5 en val",
+      "command": "uv run python -c \"from pathlib import Path; from detect import find_images; from classifier import read_classes; n = lambda s, c: len(find_images(Path('photos/crops', s, c))); assert all(n('train', c) >= 15 and n('val', c) >= 5 for c in read_classes())\"",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "description": "Ningún recorte está a la vez en train y en val",
+      "command": "uv run python -c \"import hashlib; from pathlib import Path; h = lambda s: {hashlib.sha256(p.read_bytes()).digest() for p in Path('photos/crops', s).rglob('*') if p.is_file()}; a, b = h('train'), h('val'); assert a and b and not a & b\"",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "description": "classifier.py no tiene TODO pendientes",
+      "command": "test -f classifier.py && ! grep -qE 'TODO|NotImplementedError' classifier.py",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "description": "classifier.py entrena sin errores",
+      "command": "rm -f models/classifier.pt output/classifier.json; uv run python classifier.py train && test -s models/classifier.pt && test -s output/classifier.json",
+      "hint": "3-proyecto/README.md, paso 3 (TODO 1, 2 y 3)"
+    },
+    {
+      "description": "La pérdida de entrenamiento baja y la mejor época es la de menor pérdida de validación",
+      "command": "uv run python -c \"import json; m = json.load(open('output/classifier.json')); h = m['history']; assert [r['epoch'] for r in h] == list(range(1, len(h) + 1)); assert h[-1]['train_loss'] < h[0]['train_loss']; assert m['best']['val_loss'] == min(r['val_loss'] for r in h)\"",
+      "hint": "3-proyecto/README.md, paso 3 (TODO 3)"
+    },
+    {
+      "description": "El modelo guardado es el de la mejor época",
+      "command": "uv run python -c \"import json; from torch.utils.data import DataLoader; from classifier import load_model, load_split; from shapes import evaluate; m, c = load_model(); b = json.load(open('output/classifier.json'))['best']; v = evaluate(m, DataLoader(load_split('val', c), batch_size=16)); assert abs(v[0] - b['val_loss']) < 1e-4 and v[1] == b['accuracy']\"",
+      "hint": "3-proyecto/README.md, paso 3 (TODO 3)"
+    },
+    {
+      "description": "predict devuelve una probabilidad por clase, de mayor a menor, y suman 1",
+      "command": "uv run python -c \"from pathlib import Path; from detect import find_images; from classifier import predict, read_classes; c = read_classes(); r = predict(find_images(Path('photos/crops/val', c[0]))[0]); v = list(r.values()); assert sorted(r) == c and v == sorted(v, reverse=True) and abs(sum(v) - 1) < 1e-4\"",
+      "hint": "3-proyecto/README.md, paso 3 (TODO 1 y 4)"
+    },
+    {
+      "description": "classifier.py explica el error si el recorte no existe",
+      "command": "! uv run python classifier.py predict photos/nada.jpg 2>error.tmp; grep -q 'No existe' error.tmp && ! grep -q Traceback error.tmp; code=$?; rm -f error.tmp; exit $code",
+      "hint": "3-proyecto/README.md, paso 1"
+    },
+    {
+      "description": "classifier_report.md no tiene ningún PENDIENTE",
+      "command": "test -f classifier_report.md && ! grep -q PENDIENTE classifier_report.md",
+      "hint": "3-proyecto/README.md, paso 4"
+    }
+  ]
+}

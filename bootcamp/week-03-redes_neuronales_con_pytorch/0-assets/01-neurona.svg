@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="title">
+<title id="title">Una neurona con brillo 0,9, peso 2 y sesgo -1: la suma ponderada da 0,8 y la sigmoide la convierte en 0,69, que se lee como día</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<rect width="960" height="330" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="38" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">Una neurona: multiplicar, sumar y activar</text>
+<rect x="40" y="130" width="160" height="80" fill="#16243d" stroke="#58a6ff" stroke-width="2"/>
+<text x="120" y="165" fill="#9aa4af" font-size="15" text-anchor="middle">Brillo</text>
+<text x="120" y="192" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">0,9</text>
+<path d="M202 170 L286 170" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="244" y="156" fill="#d29922" font-size="16" font-weight="600" text-anchor="middle">x 2</text>
+<rect x="290" y="130" width="180" height="80" fill="#16243d" stroke="#58a6ff" stroke-width="2"/>
+<text x="380" y="165" fill="#9aa4af" font-size="15" text-anchor="middle">Suma</text>
+<text x="380" y="192" fill="#e6edf3" font-size="18" font-weight="600" text-anchor="middle">1,8 - 1 = 0,8</text>
+<path d="M380 250 L380 214" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="380" y="272" fill="#d29922" font-size="16" font-weight="600" text-anchor="middle">sesgo -1</text>
+<path d="M472 170 L556 170" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="130" width="160" height="80" fill="#16243d" stroke="#58a6ff" stroke-width="2"/>
+<text x="640" y="165" fill="#9aa4af" font-size="15" text-anchor="middle">Sigmoide</text>
+<text x="640" y="192" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">0,69</text>
+<path d="M722 170 L796 170" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="800" y="130" width="120" height="80" fill="#16243d" stroke="#3fb950" stroke-width="2"/>
+<text x="860" y="165" fill="#9aa4af" font-size="15" text-anchor="middle">Respuesta</text>
+<text x="860" y="192" fill="#3fb950" font-size="20" font-weight="600" text-anchor="middle">día</text>
+<text x="480" y="310" fill="#9aa4af" font-size="15" text-anchor="middle">El peso y el sesgo son lo único que cambia al entrenar</text>
+</g>
+</svg>

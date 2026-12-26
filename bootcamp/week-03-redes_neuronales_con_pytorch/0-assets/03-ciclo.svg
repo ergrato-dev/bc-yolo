@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-labelledby="title">
+<title id="title">El ciclo de entrenamiento en cinco pasos: tomar un lote, predecir y medir la pérdida, borrar pendientes, calcular pendientes y ajustar pesos. Después vuelve al primero con otro lote</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<rect width="960" height="320" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="38" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">Cinco pasos que se repiten con cada lote</text>
+<rect x="30" y="110" width="160" height="80" fill="#16243d" stroke="#58a6ff" stroke-width="2"/>
+<text x="110" y="145" fill="#e6edf3" font-size="17" font-weight="600" text-anchor="middle">1. Lote</text>
+<text x="110" y="172" fill="#9aa4af" font-size="14" text-anchor="middle">fotos y etiquetas</text>
+<path d="M192 150 L212 150" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="214" y="110" width="160" height="80" fill="#16243d" stroke="#58a6ff" stroke-width="2"/>
+<text x="294" y="145" fill="#e6edf3" font-size="17" font-weight="600" text-anchor="middle">2. Pérdida</text>
+<text x="294" y="172" fill="#9aa4af" font-size="14" text-anchor="middle">predecir y medir</text>
+<path d="M376 150 L396 150" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="398" y="110" width="160" height="80" fill="#16243d" stroke="#58a6ff" stroke-width="2"/>
+<text x="478" y="145" fill="#e6edf3" font-size="17" font-weight="600" text-anchor="middle">3. zero_grad</text>
+<text x="478" y="172" fill="#9aa4af" font-size="14" text-anchor="middle">borrar pendientes</text>
+<path d="M560 150 L580 150" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="582" y="110" width="160" height="80" fill="#16243d" stroke="#58a6ff" stroke-width="2"/>
+<text x="662" y="145" fill="#e6edf3" font-size="17" font-weight="600" text-anchor="middle">4. backward</text>
+<text x="662" y="172" fill="#9aa4af" font-size="14" text-anchor="middle">calcular pendientes</text>
+<path d="M744 150 L764 150" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="766" y="110" width="160" height="80" fill="#16243d" stroke="#3fb950" stroke-width="2"/>
+<text x="846" y="145" fill="#e6edf3" font-size="17" font-weight="600" text-anchor="middle">5. step</text>
+<text x="846" y="172" fill="#9aa4af" font-size="14" text-anchor="middle">ajustar pesos</text>
+<path d="M846 192 L846 240 L110 240 L110 194" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="480" y="268" fill="#d29922" font-size="15" font-weight="600" text-anchor="middle">siguiente lote; al terminar todos se cumple una época</text>
+</g>
+</svg>
