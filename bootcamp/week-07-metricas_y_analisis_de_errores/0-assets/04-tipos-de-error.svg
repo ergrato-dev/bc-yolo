@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="title">
+<title id="title">Cinco tipos de error: omitido, sin detección; fondo, detección sin objeto; clase, caja correcta con otro nombre; ubicación, caja corrida; y repetida, dos cajas sobre un objeto</title>
+<rect width="960" height="330" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="36" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">Cinco tipos de error</text>
+<rect x="62" y="100" width="100" height="100" fill="none" stroke="#9aa4af" stroke-width="4"/>
+<text x="112" y="155" fill="#9aa4af" font-size="14" text-anchor="middle">taza</text>
+<text x="112" y="250" fill="#f85149" font-size="17" font-weight="600" text-anchor="middle">Omitido</text>
+<text x="112" y="274" fill="#9aa4af" font-size="13" text-anchor="middle">nadie lo detectó</text>
+<rect x="246" y="100" width="100" height="100" fill="none" stroke="#d29922" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="296" y="90" fill="#d29922" font-size="14" text-anchor="middle">taza</text>
+<text x="296" y="250" fill="#d29922" font-size="17" font-weight="600" text-anchor="middle">Fondo</text>
+<text x="296" y="274" fill="#9aa4af" font-size="13" text-anchor="middle">no hay objeto</text>
+<rect x="430" y="100" width="100" height="100" fill="none" stroke="#9aa4af" stroke-width="4"/>
+<rect x="424" y="94" width="112" height="112" fill="none" stroke="#d29922" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="480" y="155" fill="#9aa4af" font-size="14" text-anchor="middle">taza</text>
+<text x="480" y="84" fill="#d29922" font-size="14" text-anchor="middle">cuaderno</text>
+<text x="480" y="250" fill="#d29922" font-size="17" font-weight="600" text-anchor="middle">Clase</text>
+<text x="480" y="274" fill="#9aa4af" font-size="13" text-anchor="middle">otro nombre</text>
+<rect x="594" y="100" width="100" height="100" fill="none" stroke="#9aa4af" stroke-width="4"/>
+<rect x="644" y="115" width="95" height="95" fill="none" stroke="#d29922" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="624" y="140" fill="#9aa4af" font-size="14" text-anchor="middle">taza</text>
+<text x="707" y="90" fill="#d29922" font-size="14" text-anchor="middle">taza</text>
+<text x="664" y="250" fill="#d29922" font-size="17" font-weight="600" text-anchor="middle">Ubicación</text>
+<text x="664" y="274" fill="#9aa4af" font-size="13" text-anchor="middle">IoU de 0,1 a 0,5</text>
+<rect x="798" y="100" width="100" height="100" fill="none" stroke="#9aa4af" stroke-width="4"/>
+<rect x="792" y="94" width="112" height="112" fill="none" stroke="#3fb950" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="810" y="110" width="100" height="102" fill="none" stroke="#d29922" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="842" y="155" fill="#9aa4af" font-size="14" text-anchor="middle">taza</text>
+<text x="848" y="84" fill="#d29922" font-size="14" text-anchor="middle">taza, taza</text>
+<text x="848" y="250" fill="#d29922" font-size="17" font-weight="600" text-anchor="middle">Repetida</text>
+<text x="848" y="274" fill="#9aa4af" font-size="13" text-anchor="middle">objeto ya tomado</text>
+<text x="480" y="312" fill="#9aa4af" font-size="14" text-anchor="middle">Gris: objeto real. Verde: acierto. Amarillo: detección falsa</text>
+</g>
+</svg>

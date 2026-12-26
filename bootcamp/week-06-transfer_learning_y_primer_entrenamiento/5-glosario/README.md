@@ -44,4 +44,4 @@
 
 | ← Anterior | Siguiente → |
 |:---|---:|
-| [Webgrafía — Semana 06](../4-recursos/webgrafia/README.md) | [Bootcamp YOLO con Python — Índice de semanas](../../README.md) |
+| [Webgrafía — Semana 06](../4-recursos/webgrafia/README.md) | [Semana 07 — Métricas y análisis de errores](../../week-07-metricas_y_analisis_de_errores/README.md) |

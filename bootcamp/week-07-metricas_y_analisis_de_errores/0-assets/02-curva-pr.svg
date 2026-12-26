@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title">
+<title id="title">Curva de precisión y recall con seis puntos. La línea continua vale 1 hasta recall 0,25, 0,75 hasta recall 0,75 y 0 después. El área es 0,625</title>
+<rect width="960" height="430" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="36" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">El AP es el área bajo la línea continua</text>
+<path d="M110 330 V90 H295 V150 H665 V330 Z" fill="#58a6ff" fill-opacity="0.15"/>
+<path d="M110 80 V330 H860" stroke="#30363d" stroke-width="2" fill="none"/>
+<text x="110" y="352" fill="#9aa4af" font-size="13" text-anchor="middle">0</text>
+<text x="100" y="335" fill="#9aa4af" font-size="13" text-anchor="end">0</text>
+<text x="295" y="352" fill="#9aa4af" font-size="13" text-anchor="middle">0,25</text>
+<text x="100" y="275" fill="#9aa4af" font-size="13" text-anchor="end">0,25</text>
+<text x="480" y="352" fill="#9aa4af" font-size="13" text-anchor="middle">0,5</text>
+<text x="100" y="215" fill="#9aa4af" font-size="13" text-anchor="end">0,5</text>
+<text x="665" y="352" fill="#9aa4af" font-size="13" text-anchor="middle">0,75</text>
+<text x="100" y="155" fill="#9aa4af" font-size="13" text-anchor="end">0,75</text>
+<text x="850" y="352" fill="#9aa4af" font-size="13" text-anchor="middle">1</text>
+<text x="100" y="95" fill="#9aa4af" font-size="13" text-anchor="end">1</text>
+<text x="480" y="378" fill="#9aa4af" font-size="14" text-anchor="middle">recall</text>
+<text x="110" y="68" fill="#9aa4af" font-size="14" text-anchor="middle">precisión</text>
+<path d="M110 90 H295 V150 H665 V330 H850" stroke="#58a6ff" stroke-width="3" fill="none"/>
+<polyline points="295,90.0 295,210.0 480,170.0 665,150.0 665,186.0 665,210.0" fill="none" stroke="#d29922" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="295" cy="90.0" r="5" fill="#3fb950"/><text x="307" y="82" fill="#e6edf3" font-size="13" text-anchor="start">0,9</text>
+<circle cx="295" cy="210.0" r="5" fill="#f85149"/><text x="307" y="228" fill="#e6edf3" font-size="13" text-anchor="start">0,8</text>
+<circle cx="480" cy="170.0" r="5" fill="#3fb950"/><text x="492" y="188" fill="#e6edf3" font-size="13" text-anchor="start">0,7</text>
+<circle cx="665" cy="150.0" r="5" fill="#3fb950"/><text x="677" y="168" fill="#e6edf3" font-size="13" text-anchor="start">0,6</text>
+<circle cx="665" cy="186.0" r="5" fill="#f85149"/><text x="677" y="204" fill="#e6edf3" font-size="13" text-anchor="start">0,5</text>
+<circle cx="665" cy="210.0" r="5" fill="#f85149"/><text x="677" y="228" fill="#e6edf3" font-size="13" text-anchor="start">0,4</text>
+<text x="202.5" y="222" fill="#58a6ff" font-size="17" text-anchor="middle">0,250</text>
+<text x="480" y="258" fill="#58a6ff" font-size="17" text-anchor="middle">0,375</text>
+<circle cx="190" cy="408" r="5" fill="#3fb950"/>
+<text x="202" y="413" fill="#9aa4af" font-size="14" text-anchor="start">acierto</text>
+<circle cx="330" cy="408" r="5" fill="#f85149"/>
+<text x="342" y="413" fill="#9aa4af" font-size="14" text-anchor="start">falso</text>
+<text x="450" y="413" fill="#9aa4af" font-size="14" text-anchor="start">El número de cada punto es su confianza</text>
+</g>
+</svg>

@@ -1,0 +1,76 @@
+{
+  "week": "07",
+  "title": "Métricas y análisis de errores",
+  "checks": [
+    {
+      "description": "metrics.py pasa sus pruebas",
+      "command": "uv run python test_metrics.py",
+      "hint": "2-practicas/02-la-curva-y-el-ap.md, paso 3"
+    },
+    {
+      "description": "Tu mAP50 del modelo v1 queda a menos de 0,05 del de Ultralytics",
+      "command": "uv run python -c \"\nfrom pathlib import Path\nfrom ultralytics import YOLO\nfrom classifier import read_classes\nfrom metrics import class_ap\nfrom predictions import read_detections, read_truths\nf = Path('datasets/v1'); t, d = read_truths(f), read_detections('models/v1.pt', f)\nc = read_classes(); mine = sum(class_ap(d, t, n) for n in c) / len(c)\nbox = YOLO('models/v1.pt').val(data='datasets/v1/data.yaml', rect=False, workers=0, plots=False, verbose=False, project=str(Path('output/val').resolve()), name='check', exist_ok=True).box\nassert abs(mine - box.map50) < 0.05\n\"",
+      "hint": "2-practicas/02-la-curva-y-el-ap.md, paso 5"
+    },
+    {
+      "description": "datasets/hard tiene las fotos y las etiquetas de val, más oscuras",
+      "command": "uv run python -c \"\nfrom pathlib import Path\nimport cv2\na, b = Path('datasets/v1'), Path('datasets/hard')\nnames = lambda p: sorted(x.name for x in p.iterdir())\nassert names(a / 'images/val') == names(b / 'images/val')\nfor p in (a / 'labels/val').glob('*.txt'):\n    assert p.read_bytes() == (b / 'labels/val' / p.name).read_bytes()\nlight = lambda f: sum(cv2.imread(str(p)).mean() for p in (f / 'images/val').iterdir())\nassert light(b) < 0.6 * light(a)\n\"",
+      "hint": "2-practicas/03-fotos-dificiles.md, paso 1"
+    },
+    {
+      "description": "count_at cuenta aciertos, falsos y omitidos",
+      "command": "uv run python -c \"\nfrom thresholds import count_at\nt = {'a': [('x', (0, 0, 10, 10)), ('y', (20, 0, 30, 10))], 'b': []}\nd = {'a': [('x', 0.9, (0, 0, 10, 10)), ('y', 0.3, (20, 0, 30, 10))], 'b': [('x', 0.5, (0, 0, 5, 5))]}\nassert count_at(d, t, 0.2) == (2, 1, 0) and count_at(d, t, 0.5) == (1, 1, 1) and count_at(d, t, 0.6) == (1, 0, 1)\n\"",
+      "hint": "2-practicas/04-elegir-un-umbral.md, paso 1"
+    },
+    {
+      "description": "evaluate.py no tiene TODO pendientes",
+      "command": "test -f evaluate.py && ! grep -qE 'TODO|NotImplementedError' evaluate.py",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "description": "ap_table calcula el AP de cada clase",
+      "command": "uv run python -c \"\nfrom evaluate import ap_table\nt = {'a': [('x', (0, 0, 10, 10)), ('y', (20, 0, 30, 10))], 'b': [('x', (0, 0, 10, 10))]}\nd = {'a': [('x', 0.9, (0, 0, 10, 7.2))], 'b': [('x', 0.8, (0, 0, 10, 10))]}\nr = ap_table(d, t, ['x', 'y'])\nassert r['x']['objects'] == 2 and r['x']['ap50'] == 1.0 and 0.5 < r['x']['ap50_95'] < 1\nassert r['y'] == {'objects': 1, 'ap50': 0.0, 'ap50_95': 0.0}\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 1)"
+    },
+    {
+      "description": "choose_threshold elige el umbral más barato y resuelve los empates",
+      "command": "uv run python -c \"\nfrom evaluate import choose_threshold\nc = {0.1: (9, 8, 1), 0.3: (8, 3, 2), 0.5: (6, 0, 4)}\nassert choose_threshold(c, 1, 1) == 0.5 and choose_threshold(c, 1, 4) == 0.3 and choose_threshold(c, 1, 10) == 0.1\nassert choose_threshold({0.2: (5, 0, 0), 0.4: (5, 0, 0), 0.6: (5, 0, 0), 0.8: (1, 0, 4)}, 1, 1) == 0.4\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 2)"
+    },
+    {
+      "description": "classify_false distingue los cuatro tipos de detección falsa",
+      "command": "uv run python -c \"\nfrom evaluate import classify_false\nt = [('x', (0, 0, 10, 10)), ('y', (50, 0, 60, 10))]\nfor box, kind in (((0, 0, 10, 9), 'repetida'), ((50, 0, 60, 9), 'clase'), ((5, 0, 15, 10), 'ubicación'), ((90, 90, 99, 99), 'fondo')):\n    assert classify_false(('x', 0.9, box), t) == kind\nassert classify_false(('x', 0.9, (0, 0, 1, 1)), []) == 'fondo'\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 3)"
+    },
+    {
+      "description": "find_errors anota cada falso y cada omitido",
+      "command": "uv run python -c \"\nfrom evaluate import find_errors\nt = {'a': [('x', (0, 0, 10, 10)), ('y', (50, 0, 60, 10))], 'b': []}\nd = {'a': [('x', 0.9, (0, 0, 10, 10)), ('y', 0.1, (50, 0, 60, 10))], 'b': [('x', 0.8, (0, 0, 10, 10))]}\ne = find_errors(d, t, 0.5)\nassert sorted((i['photo'], i['kind'], i['class'], i['confidence']) for i in e) == [('a', 'omitido', 'y', None), ('b', 'fondo', 'x', 0.8)]\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 4)"
+    },
+    {
+      "description": "metrics_v1.json evalúa tu modelo v1 con tu dataset v1",
+      "command": "uv run python -c \"\nimport json\nr, m = json.load(open('metrics_v1.json')), json.load(open('model_v1.json'))\nassert r['weights_sha256'] == m['weights_sha256'] and r['dataset']['sha256'] == m['dataset']['sha256']\n\"",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "description": "metrics_hard.json evalúa el mismo modelo y los mismos costos en datasets/hard",
+      "command": "uv run python -c \"\nimport json\nfrom pathlib import Path\nfrom dataset import fingerprint\na, b = (json.load(open(f'metrics_{n}.json')) for n in ('v1', 'hard'))\nassert a['weights_sha256'] == b['weights_sha256'] and a['costs'] == b['costs']\nassert b['dataset']['sha256'] == fingerprint(Path('datasets/hard'))\n\"",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "description": "Las cuentas cuadran: cada objeto y cada error aparece una vez",
+      "command": "uv run python -c \"\nimport json\nfor n in ('v1', 'hard'):\n    r = json.load(open(f'metrics_{n}.json'))\n    assert r['hits'] + r['missed'] == sum(c['objects'] for c in r['classes'].values())\n    kinds = [e['kind'] for e in r['errors']]\n    assert kinds.count('omitido') == r['missed'] and len(kinds) == r['missed'] + r['false']\n\"",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "description": "Git guarda las métricas y el informe, no las fotos con errores",
+      "command": "git ls-files --error-unmatch metrics.py predictions.py evaluate.py metrics_v1.json metrics_hard.json error_report.md && git check-ignore -q output/errors/v1/x.jpg && git check-ignore -q datasets/hard/x && test -z \"$(git ls-files output datasets)\"",
+      "hint": "3-proyecto/README.md, paso 6"
+    },
+    {
+      "description": "error_report.md no tiene ningún PENDIENTE",
+      "command": "test -f error_report.md && ! grep -q PENDIENTE error_report.md",
+      "hint": "3-proyecto/README.md, paso 5"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title">
+<title id="title">Cuatro detecciones y tres objetos: la taza de 0,9 y el cuaderno de 0,7 aciertan, la taza repetida de 0,8 y la taza de 0,6 sobre el cuaderno son falsas, y la segunda taza queda omitida</title>
+<rect width="960" height="400" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="38" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">Tres objetos reales y cuatro detecciones</text>
+<rect x="60" y="110" width="150" height="150" fill="none" stroke="#9aa4af" stroke-width="4"/>
+<rect x="54" y="104" width="162" height="162" fill="none" stroke="#3fb950" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="76" y="116" width="150" height="150" fill="none" stroke="#d29922" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="60" y="90" fill="#3fb950" font-size="15" text-anchor="start">taza 0,9: acierto</text>
+<text x="60" y="295" fill="#d29922" font-size="15" text-anchor="start">taza 0,8: falso, repite</text>
+<rect x="330" y="110" width="150" height="150" fill="none" stroke="#9aa4af" stroke-width="4"/>
+<text x="405" y="190" fill="#9aa4af" font-size="15" text-anchor="middle">taza</text>
+<text x="405" y="295" fill="#f85149" font-size="15" text-anchor="middle">sin pareja: omitido</text>
+<rect x="600" y="90" width="240" height="240" fill="none" stroke="#9aa4af" stroke-width="4"/>
+<rect x="594" y="84" width="252" height="126" fill="none" stroke="#3fb950" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="660" y="150" width="120" height="120" fill="none" stroke="#d29922" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="720" y="72" fill="#3fb950" font-size="15" text-anchor="middle">cuaderno 0,7: acierto, IoU 0,50</text>
+<text x="720" y="292" fill="#d29922" font-size="15" text-anchor="middle">taza 0,6: falso</text>
+<path d="M250 370 H290" stroke="#9aa4af" stroke-width="4"/>
+<text x="300" y="375" fill="#9aa4af" font-size="15" text-anchor="start">objeto real</text>
+<path d="M520 370 H560" stroke="#3fb950" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="570" y="375" fill="#9aa4af" font-size="15" text-anchor="start">detección</text>
+</g>
+</svg>
