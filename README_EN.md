@@ -18,10 +18,6 @@ Published weeks: [`bootcamp/README.md`](bootcamp/README.md).
 
 ---
 
-| ← Anterior | Siguiente → |
-|:---|---:|
-| [Inicio](README.md) | [Bootcamp YOLO con Python — Índice de semanas](bootcamp/README.md) |
-
 <!-- uso-ia:inicio -->
 ## 🤖 AI Use and Academic Integrity
 
@@ -35,3 +31,9 @@ Published weeks: [`bootcamp/README.md`](bootcamp/README.md).
 
 This material was developed with the assistance of generative AI. The commit history records the participation of Claude (Anthropic). The bootcamp author is responsible for its content.
 <!-- uso-ia:fin -->
+
+---
+
+| ← Anterior | Siguiente → |
+|:---|---:|
+| [Inicio](README.md) | [Bootcamp YOLO con Python — Índice de semanas](bootcamp/README.md) |

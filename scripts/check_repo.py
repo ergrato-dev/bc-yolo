@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NO_NAVIGATION = {"CLAUDE.md"}  # y las plantillas de starter/, que se copian al proyecto del alumno
+NO_NAVIGATION = {"USO-IA.md", "CLAUDE.md"}  # y las plantillas de starter/, que se copian al proyecto del alumno
 FORBIDDEN_TEXT = {
     "voseo": r"\b(tenés|podés|querés|sabés|hacé|mirá|fijate|probá|usá|vos)\b",
     "pip": r"\bpip3? install\b|requirements\.txt",
