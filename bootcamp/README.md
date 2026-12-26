@@ -16,7 +16,7 @@ enlace.
 
 | Semana | Tema | Estado |
 |:--:|---|:--:|
-| 05 | Captura, privacidad y etiquetado | ⬜ |
+| [05](week-05-captura_privacidad_y_etiquetado/README.md) | [Captura, privacidad y etiquetado](week-05-captura_privacidad_y_etiquetado/README.md) | ✅ |
 | 06 | Transfer learning y primer entrenamiento | ⬜ |
 | 07 | Métricas y análisis de errores | ⬜ |
 | 08 | Arquitectura de YOLO | ⬜ |

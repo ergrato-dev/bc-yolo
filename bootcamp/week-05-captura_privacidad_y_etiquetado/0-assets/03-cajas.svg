@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="title">
+<title id="title">Cuatro cajas sobre una taza: ajustada, floja, que corta el asa y una taza tapada en la que la caja cubre solo lo visible</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<rect width="960" height="330" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="38" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">La misma taza, cuatro cajas</text>
+<rect x="70" y="110" width="80" height="100" fill="#6e7681"/><path d="M150 132 h22 v46 h-22" stroke="#6e7681" stroke-width="10" fill="none"/>
+<rect x="68" y="108" width="111" height="104" fill="none" stroke="#3fb950" stroke-width="3"/>
+<text x="125" y="255" fill="#3fb950" font-size="16" font-weight="600" text-anchor="middle">Ajustada</text>
+<text x="125" y="280" fill="#9aa4af" font-size="15" text-anchor="middle">toca los cuatro bordes</text>
+<rect x="305" y="110" width="80" height="100" fill="#6e7681"/><path d="M385 132 h22 v46 h-22" stroke="#6e7681" stroke-width="10" fill="none"/>
+<rect x="270" y="80" width="170" height="160" fill="none" stroke="#f85149" stroke-width="3"/>
+<text x="355" y="265" fill="#f85149" font-size="16" font-weight="600" text-anchor="middle">Floja</text>
+<text x="355" y="290" fill="#9aa4af" font-size="15" text-anchor="middle">aprende fondo</text>
+<rect x="545" y="110" width="80" height="100" fill="#6e7681"/><path d="M625 132 h22 v46 h-22" stroke="#6e7681" stroke-width="10" fill="none"/>
+<rect x="543" y="108" width="82" height="104" fill="none" stroke="#f85149" stroke-width="3"/>
+<text x="590" y="255" fill="#f85149" font-size="16" font-weight="600" text-anchor="middle">Corta el asa</text>
+<text x="590" y="280" fill="#9aa4af" font-size="15" text-anchor="middle">falta parte del objeto</text>
+<rect x="780" y="110" width="80" height="100" fill="#6e7681"/><path d="M860 132 h22 v46 h-22" stroke="#6e7681" stroke-width="10" fill="none"/>
+<rect x="765" y="165" width="140" height="60" fill="#21262d" stroke="#30363d" stroke-width="2"/>
+<rect x="778" y="108" width="111" height="57" fill="none" stroke="#3fb950" stroke-width="3"/>
+<text x="835" y="255" fill="#3fb950" font-size="16" font-weight="600" text-anchor="middle">Tapada</text>
+<text x="835" y="280" fill="#9aa4af" font-size="15" text-anchor="middle">solo lo que se ve</text>
+</g>
+</svg>

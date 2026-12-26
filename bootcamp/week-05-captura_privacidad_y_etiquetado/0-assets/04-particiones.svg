@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+<title id="title">Al repartir foto por foto, las cuatro sesiones quedan mezcladas en train y val. Al repartir por sesión, train tiene tres sesiones y val tiene otra completa</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<rect width="960" height="360" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="38" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">Cada color es una sesión de fotos</text>
+<text x="240" y="80" fill="#f85149" font-size="17" font-weight="600" text-anchor="middle">Foto por foto: hay fuga</text>
+<text x="125" y="112" fill="#9aa4af" font-size="15" text-anchor="middle">train</text>
+<text x="365" y="112" fill="#9aa4af" font-size="15" text-anchor="middle">val</text>
+<rect x="30" y="125" width="200" height="125" fill="none" stroke="#30363d" stroke-width="2" rx="8"/>
+<rect x="270" y="125" width="200" height="125" fill="none" stroke="#30363d" stroke-width="2" rx="8"/>
+<rect x="48" y="140" width="26" height="26" fill="#58a6ff" stroke="#58a6ff" stroke-width="1" rx="3"/>
+<rect x="82" y="140" width="26" height="26" fill="#d29922" stroke="#d29922" stroke-width="1" rx="3"/>
+<rect x="116" y="140" width="26" height="26" fill="#3fb950" stroke="#3fb950" stroke-width="1" rx="3"/>
+<rect x="150" y="140" width="26" height="26" fill="#bc8cff" stroke="#bc8cff" stroke-width="1" rx="3"/>
+<rect x="184" y="140" width="26" height="26" fill="#58a6ff" stroke="#58a6ff" stroke-width="1" rx="3"/>
+<rect x="48" y="174" width="26" height="26" fill="#d29922" stroke="#d29922" stroke-width="1" rx="3"/>
+<rect x="82" y="174" width="26" height="26" fill="#3fb950" stroke="#3fb950" stroke-width="1" rx="3"/>
+<rect x="116" y="174" width="26" height="26" fill="#bc8cff" stroke="#bc8cff" stroke-width="1" rx="3"/>
+<rect x="150" y="174" width="26" height="26" fill="#58a6ff" stroke="#58a6ff" stroke-width="1" rx="3"/>
+<rect x="184" y="174" width="26" height="26" fill="#d29922" stroke="#d29922" stroke-width="1" rx="3"/>
+<rect x="48" y="208" width="26" height="26" fill="#3fb950" stroke="#3fb950" stroke-width="1" rx="3"/>
+<rect x="82" y="208" width="26" height="26" fill="#bc8cff" stroke="#bc8cff" stroke-width="1" rx="3"/>
+<rect x="116" y="208" width="26" height="26" fill="#58a6ff" stroke="#58a6ff" stroke-width="1" rx="3"/>
+<rect x="150" y="208" width="26" height="26" fill="#d29922" stroke="#d29922" stroke-width="1" rx="3"/>
+<rect x="184" y="208" width="26" height="26" fill="#3fb950" stroke="#3fb950" stroke-width="1" rx="3"/>
+<rect x="288" y="157" width="26" height="26" fill="#58a6ff" stroke="#58a6ff" stroke-width="1" rx="3"/>
+<rect x="322" y="157" width="26" height="26" fill="#d29922" stroke="#d29922" stroke-width="1" rx="3"/>
+<rect x="356" y="157" width="26" height="26" fill="#3fb950" stroke="#3fb950" stroke-width="1" rx="3"/>
+<rect x="390" y="157" width="26" height="26" fill="#bc8cff" stroke="#bc8cff" stroke-width="1" rx="3"/>
+<rect x="424" y="157" width="26" height="26" fill="#bc8cff" stroke="#bc8cff" stroke-width="1" rx="3"/>
+<text x="250" y="290" fill="#9aa4af" font-size="15" text-anchor="middle">val repite escenas que el modelo ya vio</text>
+<path d="M490 65 V335" stroke="#30363d" stroke-width="1"/>
+<text x="730" y="80" fill="#3fb950" font-size="17" font-weight="600" text-anchor="middle">Por sesión: sin fuga</text>
+<text x="610" y="112" fill="#9aa4af" font-size="15" text-anchor="middle">train</text>
+<text x="850" y="112" fill="#9aa4af" font-size="15" text-anchor="middle">val</text>
+<rect x="510" y="125" width="200" height="125" fill="none" stroke="#30363d" stroke-width="2" rx="8"/>
+<rect x="750" y="125" width="200" height="125" fill="none" stroke="#30363d" stroke-width="2" rx="8"/>
+<rect x="528" y="140" width="26" height="26" fill="#58a6ff" stroke="#58a6ff" stroke-width="1" rx="3"/>
+<rect x="562" y="140" width="26" height="26" fill="#58a6ff" stroke="#58a6ff" stroke-width="1" rx="3"/>
+<rect x="596" y="140" width="26" height="26" fill="#58a6ff" stroke="#58a6ff" stroke-width="1" rx="3"/>
+<rect x="630" y="140" width="26" height="26" fill="#58a6ff" stroke="#58a6ff" stroke-width="1" rx="3"/>
+<rect x="664" y="140" width="26" height="26" fill="#58a6ff" stroke="#58a6ff" stroke-width="1" rx="3"/>
+<rect x="528" y="174" width="26" height="26" fill="#d29922" stroke="#d29922" stroke-width="1" rx="3"/>
+<rect x="562" y="174" width="26" height="26" fill="#d29922" stroke="#d29922" stroke-width="1" rx="3"/>
+<rect x="596" y="174" width="26" height="26" fill="#d29922" stroke="#d29922" stroke-width="1" rx="3"/>
+<rect x="630" y="174" width="26" height="26" fill="#d29922" stroke="#d29922" stroke-width="1" rx="3"/>
+<rect x="664" y="174" width="26" height="26" fill="#d29922" stroke="#d29922" stroke-width="1" rx="3"/>
+<rect x="528" y="208" width="26" height="26" fill="#3fb950" stroke="#3fb950" stroke-width="1" rx="3"/>
+<rect x="562" y="208" width="26" height="26" fill="#3fb950" stroke="#3fb950" stroke-width="1" rx="3"/>
+<rect x="596" y="208" width="26" height="26" fill="#3fb950" stroke="#3fb950" stroke-width="1" rx="3"/>
+<rect x="630" y="208" width="26" height="26" fill="#3fb950" stroke="#3fb950" stroke-width="1" rx="3"/>
+<rect x="664" y="208" width="26" height="26" fill="#3fb950" stroke="#3fb950" stroke-width="1" rx="3"/>
+<rect x="768" y="157" width="26" height="26" fill="#bc8cff" stroke="#bc8cff" stroke-width="1" rx="3"/>
+<rect x="802" y="157" width="26" height="26" fill="#bc8cff" stroke="#bc8cff" stroke-width="1" rx="3"/>
+<rect x="836" y="157" width="26" height="26" fill="#bc8cff" stroke="#bc8cff" stroke-width="1" rx="3"/>
+<rect x="870" y="157" width="26" height="26" fill="#bc8cff" stroke="#bc8cff" stroke-width="1" rx="3"/>
+<rect x="904" y="157" width="26" height="26" fill="#bc8cff" stroke="#bc8cff" stroke-width="1" rx="3"/>
+<text x="730" y="290" fill="#9aa4af" font-size="15" text-anchor="middle">val es una escena nueva, como en el uso real</text>
+</g>
+</svg>

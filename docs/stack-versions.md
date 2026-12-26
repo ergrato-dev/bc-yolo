@@ -20,6 +20,11 @@
 | opencv-python | 5.1.0.95 | 2026-11-17 |
 | numpy | 2.5.5 | 2026-11-15 |
 | pillow | 13.0.0 | 2026-10-16 |
+| Label Studio (imagen `heartexlabs/label-studio`) | 1.23.2 | 2026-09-29 |
+| PostgreSQL (imagen `postgres`) | 18.7-alpine3.24 | 2026-12-16 |
+
+Docker se instala con los paquetes `docker.io` y `docker-compose-v2` de Ubuntu 24.04, que Ubuntu mantiene con sus
+actualizaciones de seguridad. Label Studio debe ser 1.23.2 o posterior: las anteriores tienen avisos críticos.
 
 Probadas juntas en Ubuntu 24.04, con CPU: instalación desde cero e inferencia. Los paquetes
 indirectos están en el `uv.lock` de cada semana.

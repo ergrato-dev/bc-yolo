@@ -32,4 +32,4 @@
 
 | ← Anterior | Siguiente → |
 |:---|---:|
-| [Webgrafía — Semana 04](../4-recursos/webgrafia/README.md) | [Bootcamp YOLO con Python — Índice de semanas](../../README.md) |
+| [Webgrafía — Semana 04](../4-recursos/webgrafia/README.md) | [Semana 05 — Captura, privacidad y etiquetado](../../week-05-captura_privacidad_y_etiquetado/README.md) |

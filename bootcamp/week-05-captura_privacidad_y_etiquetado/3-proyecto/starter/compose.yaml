@@ -1,0 +1,47 @@
+# Label Studio con su base de datos. Se copia a ~/code/vision/labeling/compose.yaml
+name: vision-labeling
+
+services:
+  db:
+    image: postgres:18.7-alpine3.24
+    environment:
+      POSTGRES_DB: labelstudio
+      POSTGRES_USER: labelstudio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta en .env}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labelstudio -d labelstudio"]
+      interval: 5s
+      retries: 20
+
+  labelstudio:
+    image: heartexlabs/label-studio:1.23.2
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # Impacto: con 127.0.0.1 solo entra este equipo. Sin él, cualquiera en tu red ve tus fotos.
+      - "127.0.0.1:8080:8080"
+    environment:
+      DJANGO_DB: default
+      POSTGRE_HOST: db
+      POSTGRE_PORT: 5432
+      POSTGRE_NAME: labelstudio
+      POSTGRE_USER: labelstudio
+      POSTGRE_PASSWORD: ${POSTGRES_PASSWORD:?falta en .env}
+      LABEL_STUDIO_USERNAME: ${LABEL_STUDIO_USERNAME:?falta en .env}
+      LABEL_STUDIO_PASSWORD: ${LABEL_STUDIO_PASSWORD:?falta en .env}
+      # Nadie más puede crear una cuenta.
+      LABEL_STUDIO_DISABLE_SIGNUP_WITHOUT_LINK: "true"
+      # No envía estadísticas de uso ni informes de errores a terceros.
+      COLLECT_ANALYTICS: "false"
+      SENTRY_DSN: ""
+      FRONTEND_SENTRY_DSN: ""
+    volumes:
+      - files:/label-studio/data
+
+# Los volúmenes conservan fotos y etiquetas aunque borres los contenedores.
+volumes:
+  db:
+  files:

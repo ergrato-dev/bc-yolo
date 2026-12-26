@@ -1,0 +1,86 @@
+{
+  "week": "05",
+  "title": "Captura, privacidad y etiquetado",
+  "checks": [
+    {
+      "description": "Hay al menos 80 fotos limpias, de 8 sesiones o más",
+      "command": "uv run python -c \"\nfrom pathlib import Path\nn = [p.name for p in Path('photos/clean').glob('*.jpg')]\nassert len(n) >= 80 and all('__' in i for i in n) and len({i.split('__')[0] for i in n}) >= 8\n\"",
+      "hint": "2-practicas/01-capturar-y-limpiar.md, paso 2"
+    },
+    {
+      "description": "Ninguna foto limpia conserva metadatos ni pasa de 1600 píxeles",
+      "command": "uv run python -c \"\nfrom pathlib import Path\nfrom PIL import Image\nf = list(Path('photos/clean').glob('*.jpg'))\nassert f\nfor p in f:\n    with Image.open(p) as i:\n        assert not i.getexif() and max(i.size) <= 1600\n\"",
+      "hint": "2-practicas/01-capturar-y-limpiar.md, paso 3"
+    },
+    {
+      "description": "Label Studio solo acepta conexiones de tu equipo",
+      "command": "docker compose -f labeling/compose.yaml config --format json | uv run python -c \"\nimport json, sys\ns = json.load(sys.stdin)['services']\np = [q for i in s.values() for q in i.get('ports', [])]\nassert p and all(q.get('host_ip') == '127.0.0.1' for q in p)\n\"",
+      "hint": "2-practicas/02-label-studio-en-docker.md, paso 2"
+    },
+    {
+      "description": "Git ignora las claves, las fotos y los datasets",
+      "command": "git check-ignore -q labeling/.env && git check-ignore -q photos/clean/x.jpg && git check-ignore -q datasets/v1/x.jpg && test -z \"$(git ls-files labeling/.env photos datasets)\"",
+      "hint": "2-practicas/02-label-studio-en-docker.md, paso 3"
+    },
+    {
+      "description": "La configuración de etiquetado tiene todas las clases de domain.toml",
+      "command": "uv run python label_config.py | uv run python -c \"\nimport sys\nimport xml.etree.ElementTree as E\nfrom classifier import read_classes\nassert [i.get('value') for i in E.fromstring(sys.stdin.read()).iter('Label')] == read_classes()\n\"",
+      "hint": "2-practicas/03-etiquetar-un-piloto.md, paso 3"
+    },
+    {
+      "description": "Dos etiquetados de 16 fotos o más coinciden con un IoU medio de al menos 0,7",
+      "command": "rm -f output/agreement.json; uv run python agreement.py photos/export/pilot photos/export/repeat && uv run python -c \"\nimport json\nr = json.load(open('output/agreement.json'))\nassert r['photos'] >= 16 and r['mean_iou'] >= 0.7 and r['pairs'] > r['unmatched']\n\"",
+      "hint": "2-practicas/04-leer-y-comparar-etiquetas.md, paso 4"
+    },
+    {
+      "description": "dataset.py no tiene TODO pendientes",
+      "command": "test -f dataset.py && ! grep -qE 'TODO|NotImplementedError' dataset.py",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "description": "count_sessions y split_sessions reparten sesiones completas y repiten el resultado",
+      "command": "uv run python -c \"\nfrom dataset import count_sessions, split_sessions\nassert count_sessions(['a__1.jpg', 'a__2__x.jpg', 'b_c__1.jpg']) == {'a': 2, 'b_c': 1}\nc = {f's{i}': 10 for i in range(10)}\nseen = set()\nfor s in range(20):\n    r = split_sessions(c, s)\n    assert r == split_sessions(dict(reversed(c.items())), s) and r.keys() == c.keys()\n    v = list(r.values())\n    assert (v.count('test'), v.count('val'), v.count('train')) == (1, 2, 7)\n    seen.add(tuple(r[k] for k in sorted(c)))\nassert len(seen) > 5\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 1 y 2)"
+    },
+    {
+      "description": "find_problems encuentra los cuatro problemas y acepta lo correcto",
+      "command": "uv run python -c \"\nfrom dataset import find_problems\nok = {'a.jpg': [('taza', (0.5, 0.5, 1.0, 1.0))], 'b.jpg': []}\nassert find_problems(ok, ['a.jpg', 'b.jpg'], ['taza']) == []\ndef bad(l, n, name):\n    p = find_problems(l, n, ['taza'])\n    assert p and any(name in i for i in p)\nbad(ok, ['a.jpg', 'b.jpg', 'c.jpg'], 'c.jpg')\nbad(ok, ['a.jpg'], 'b.jpg')\nbad({'a.jpg': [('vaso', (0.5, 0.5, 0.1, 0.1))]}, ['a.jpg'], 'a.jpg')\nfor b in ((1.2, 0.5, 0.1, 0.1), (0.5, -0.1, 0.1, 0.1), (0.5, 0.5, 0.0, 0.1), (0.5, 0.5, 0.1, 1.5)):\n    bad({'a.jpg': [('taza', b)]}, ['a.jpg'], 'a.jpg')\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 3)"
+    },
+    {
+      "description": "to_label_text usa el número de la clase en tu lista",
+      "command": "uv run python -c \"\nfrom dataset import to_label_text\nt = to_label_text([('taza', (0.5, 0.25, 0.1, 0.2)), ('cinta', (0.1, 0.2, 0.3, 0.4))], ['cinta', 'taza'])\nassert t == '1 0.500000 0.250000 0.100000 0.200000\\n0 0.100000 0.200000 0.300000 0.400000\\n'\nassert to_label_text([], ['taza']) == ''\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 4)"
+    },
+    {
+      "description": "dataset_v1.json corresponde a los archivos de datasets/v1",
+      "command": "uv run python -c \"\nimport json\nfrom pathlib import Path\nfrom dataset import fingerprint\nassert json.load(open('dataset_v1.json'))['sha256'] == fingerprint(Path('datasets/v1'))\n\"",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "description": "Cada foto limpia está en una sola parte, con su etiqueta, y ninguna sesión se repite",
+      "command": "uv run python -c \"\nfrom pathlib import Path\nd = Path('datasets/v1'); names = []; owner = {}\nfor s in ('train', 'val', 'test'):\n    f = sorted(p.stem for p in (d / 'images' / s).glob('*.jpg'))\n    assert f and f == sorted(p.stem for p in (d / 'labels' / s).glob('*.txt'))\n    names += f\n    for n in f:\n        assert owner.setdefault(n.split('__')[0], s) == s\nassert sorted(names) == sorted(p.stem for p in Path('photos/clean').glob('*.jpg'))\n\"",
+      "hint": "3-proyecto/README.md, paso 4 (TODO 5)"
+    },
+    {
+      "description": "Cada clase tiene al menos 20 cajas y aparece en las tres partes",
+      "command": "uv run python -c \"\nimport json\nfrom classifier import read_classes\nb = json.load(open('dataset_v1.json'))['boxes']\nfor c in read_classes():\n    n = [b[s][c] for s in ('train', 'val', 'test')]\n    assert min(n) >= 1 and sum(n) >= 20\n\"",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "description": "Ultralytics abre data.yaml con tus clases en orden",
+      "command": "uv run python -c \"\nfrom ultralytics.data.utils import check_det_dataset\nfrom classifier import read_classes\nd = check_det_dataset('datasets/v1/data.yaml', autodownload=False)\nassert list(d['names'].values()) == read_classes() and d['train'] and d['val'] and d['test']\n\"",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "description": "labeling_guide.md describe cada clase y no tiene ningún PENDIENTE",
+      "command": "! grep -q PENDIENTE labeling_guide.md && uv run python -c \"\nfrom classifier import read_classes\nt = open('labeling_guide.md', encoding='utf-8').read()\nassert all(c in t for c in read_classes())\n\"",
+      "hint": "2-practicas/04-leer-y-comparar-etiquetas.md, paso 5"
+    },
+    {
+      "description": "dataset_report.md no tiene ningún PENDIENTE",
+      "command": "test -f dataset_report.md && ! grep -q PENDIENTE dataset_report.md",
+      "hint": "3-proyecto/README.md, paso 5"
+    }
+  ]
+}

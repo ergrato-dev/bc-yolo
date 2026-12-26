@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="title">
+<title id="title">El navegador entra por el puerto 8080 de 127.0.0.1 al contenedor de Label Studio, que habla con el de PostgreSQL. Cada contenedor guarda sus datos en un volumen</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<rect width="960" height="390" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="38" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">Dos contenedores, un puerto y dos volúmenes</text>
+<rect x="40" y="140" width="170" height="80" fill="#161b22" stroke="#58a6ff" stroke-width="2" rx="8"/>
+<text x="125" y="175" fill="#e6edf3" font-size="16" font-weight="600" text-anchor="middle">Navegador</text>
+<text x="125" y="200" fill="#9aa4af" font-size="15" text-anchor="middle">en tu equipo</text>
+<path d="M210 180 H335" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="272" y="165" fill="#58a6ff" font-size="15" font-weight="600" text-anchor="middle">8080</text>
+<text x="272" y="206" fill="#9aa4af" font-size="15" text-anchor="middle">127.0.0.1</text>
+<rect x="310" y="75" width="610" height="280" fill="none" stroke="#30363d" stroke-width="2" stroke-dasharray="6 4" rx="8"/>
+<text x="615" y="100" fill="#9aa4af" font-size="15" text-anchor="middle">Docker Compose: vision-labeling</text>
+<rect x="345" y="130" width="230" height="100" fill="#16243d" stroke="#58a6ff" stroke-width="2" rx="8"/>
+<text x="460" y="172" fill="#e6edf3" font-size="16" font-weight="600" text-anchor="middle">labelstudio</text>
+<text x="460" y="200" fill="#9aa4af" font-size="15" text-anchor="middle">página para etiquetar</text>
+<path d="M575 180 H660" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="617" y="165" fill="#9aa4af" font-size="15" text-anchor="middle">5432</text>
+<rect x="665" y="130" width="230" height="100" fill="#16243d" stroke="#58a6ff" stroke-width="2" rx="8"/>
+<text x="780" y="172" fill="#e6edf3" font-size="16" font-weight="600" text-anchor="middle">db</text>
+<text x="780" y="200" fill="#9aa4af" font-size="15" text-anchor="middle">PostgreSQL</text>
+<path d="M460 230 V280" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M780 230 V280" stroke="#9aa4af" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="370" y="285" width="180" height="48" fill="#161b22" stroke="#3fb950" stroke-width="2" rx="8"/>
+<text x="460" y="315" fill="#3fb950" font-size="15" text-anchor="middle">volumen files: fotos</text>
+<rect x="690" y="285" width="180" height="48" fill="#161b22" stroke="#3fb950" stroke-width="2" rx="8"/>
+<text x="780" y="315" fill="#3fb950" font-size="15" text-anchor="middle">volumen db: etiquetas</text>
+</g>
+</svg>
