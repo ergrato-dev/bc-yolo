@@ -8,7 +8,7 @@ enlace.
 | Semana | Tema | Estado |
 |:--:|---|:--:|
 | [01](week-01-imagen_como_matriz_y_primera_inferencia/README.md) | [La imagen como matriz y tu primera inferencia](week-01-imagen_como_matriz_y_primera_inferencia/README.md) | ✅ |
-| 02 | OpenCV, geometría y video | ⬜ |
+| [02](week-02-opencv_geometria_y_video/README.md) | [OpenCV, geometría y video](week-02-opencv_geometria_y_video/README.md) | ✅ |
 | 03 | Redes neuronales con PyTorch | ⬜ |
 | 04 | CNN y detección por dentro | ⬜ |
 

@@ -1,0 +1,61 @@
+{
+  "week": "02",
+  "title": "OpenCV, geometría y video",
+  "checks": [
+    {
+      "description": "Las pruebas de geometry.py pasan",
+      "command": "uv run python test_geometry.py",
+      "hint": "2-practicas/01-letterbox.md, paso 3, y 2-practicas/02-formatos-de-caja.md, paso 1"
+    },
+    {
+      "description": "letterbox no deforma una foto vertical",
+      "command": "uv run python -c \"import numpy as np; from geometry import letterbox; c, s, m = letterbox(np.zeros((1080, 810, 3), np.uint8)); assert c.shape == (640, 640, 3) and m == (80, 0) and abs(s - 640 / 1080) < 1e-9\"",
+      "hint": "2-practicas/01-letterbox.md, paso 2"
+    },
+    {
+      "description": "git ignora la carpeta videos",
+      "command": "git check-ignore -q videos/domain.mp4",
+      "hint": "2-practicas/03-leer-y-crear-video.md, paso 1"
+    },
+    {
+      "description": "videos/domain.mp4 dura al menos 5 segundos",
+      "command": "uv run python -c \"import cv2; c = cv2.VideoCapture('videos/domain.mp4'); assert c.isOpened() and c.get(7) / c.get(5) >= 5\"",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "description": "viewer.py no tiene TODO pendientes",
+      "command": "test -f viewer.py && ! grep -qE 'TODO|NotImplementedError' viewer.py",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "description": "viewer.py procesa una foto",
+      "command": "rm -f output/bus.jsonl output/bus_view.jpg; uv run python viewer.py photos/bus.jpg && test -s output/bus.jsonl && test -s output/bus_view.jpg",
+      "hint": "3-proyecto/README.md, paso 3 (TODO 1 y 2)"
+    },
+    {
+      "description": "viewer.py procesa el video del dominio cada 3 fotogramas",
+      "command": "uv run python viewer.py videos/domain.mp4 --every 3",
+      "hint": "3-proyecto/README.md, paso 3 (TODO 3)"
+    },
+    {
+      "description": "domain.jsonl tiene solo fotogramas múltiplos de 3, en orden y con cajas dentro de la imagen",
+      "command": "uv run python -c \"import cv2, json; c = cv2.VideoCapture('videos/domain.mp4'); w, h = c.get(3), c.get(4); r = [json.loads(l) for l in open('output/domain.jsonl')]; assert r and [x['frame'] for x in r] == list(range(0, 3 * len(r), 3)); assert all(0 <= d['box'][0] <= d['box'][2] <= w and 0 <= d['box'][1] <= d['box'][3] <= h for x in r for d in x['detections'])\"",
+      "hint": "3-proyecto/README.md, paso 3 (TODO 1 y 3)"
+    },
+    {
+      "description": "El video anotado tiene los mismos fotogramas que el original",
+      "command": "uv run python -c \"import cv2; n = lambda p: (lambda c: sum(1 for _ in iter(c.grab, False)))(cv2.VideoCapture(p)); a = n('videos/domain.mp4'); assert a > 0 and a == n('output/domain_view.mp4')\"",
+      "hint": "3-proyecto/README.md, paso 3 (TODO 3)"
+    },
+    {
+      "description": "viewer.py explica el error si el archivo no existe",
+      "command": "! uv run python viewer.py videos/nada.mp4 2>error.tmp; grep -q 'No existe' error.tmp && ! grep -q Traceback error.tmp; code=$?; rm -f error.tmp; exit $code",
+      "hint": "3-proyecto/README.md, paso 1"
+    },
+    {
+      "description": "video_report.md no tiene ningún PENDIENTE",
+      "command": "test -f video_report.md && ! grep -q PENDIENTE video_report.md",
+      "hint": "3-proyecto/README.md, paso 4"
+    }
+  ]
+}

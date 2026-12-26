@@ -10,7 +10,20 @@
 Un programa, `detect.py`, que procesa una carpeta de fotos de tu dominio y guarda las detecciones en
 un formato fijo, junto con una ficha del dominio y un informe con los fallos encontrados.
 
-**El dominio lo asigna tu instructor.** Si estudias por tu cuenta, elige un lugar con objetos que
+**El dominio lo asigna tu instructor.** Es el mismo que usas en tus demás actividades de formación. Aquí
+no trabajas con sus tablas ni con su software, sino con **los objetos físicos que se pueden fotografiar
+en ese lugar**:
+
+| Dominio | Objetos posibles |
+|---|---|
+| Panadería | pan, bandeja, bolsa |
+| Ferretería | martillo, tornillo, cinta métrica |
+| Soporte técnico | teclado, mouse, cable |
+
+Si tu dominio es un servicio sin objetos evidentes, piensa en qué hay sobre el escritorio o el mostrador
+de quien lo atiende. No necesitas ir al sitio: sirven los mismos objetos en tu casa.
+
+Si estudias por tu cuenta, elige un lugar con objetos que
 puedas fotografiar sin personas: tu cocina, un taller o una biblioteca.
 
 ## 📦 Qué añade esta semana

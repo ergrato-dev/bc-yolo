@@ -49,4 +49,4 @@ por red.
 
 | ← Anterior | Siguiente → |
 |:---|---:|
-| [Webgrafía — Semana 01](../4-recursos/webgrafia/README.md) | [Bootcamp YOLO con Python — Índice de semanas](../../README.md) |
+| [Webgrafía — Semana 01](../4-recursos/webgrafia/README.md) | [Semana 02 — OpenCV, geometría y video](../../week-02-opencv_geometria_y_video/README.md) |

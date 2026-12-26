@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title">
+<title id="title">A 30 fps hay 33 milisegundos por fotograma. Si se detecta uno de cada tres, el modelo dispone de 100 milisegundos y los fotogramas intermedios reutilizan la última caja</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<rect width="960" height="400" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="38" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">Detectar uno de cada tres triplica el tiempo disponible</text>
+<rect x="90" y="130" width="112" height="84" rx="8" fill="#16243d" stroke="#58a6ff" stroke-width="3"/>
+<text x="146" y="166" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">0</text>
+<text x="146" y="194" fill="#58a6ff" font-size="14" text-anchor="middle">detecta</text>
+<rect x="220" y="130" width="112" height="84" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="276" y="166" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">1</text>
+<text x="276" y="194" fill="#9aa4af" font-size="14" text-anchor="middle">reutiliza</text>
+<rect x="350" y="130" width="112" height="84" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="406" y="166" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">2</text>
+<text x="406" y="194" fill="#9aa4af" font-size="14" text-anchor="middle">reutiliza</text>
+<rect x="480" y="130" width="112" height="84" rx="8" fill="#16243d" stroke="#58a6ff" stroke-width="3"/>
+<text x="536" y="166" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">3</text>
+<text x="536" y="194" fill="#58a6ff" font-size="14" text-anchor="middle">detecta</text>
+<rect x="610" y="130" width="112" height="84" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="666" y="166" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">4</text>
+<text x="666" y="194" fill="#9aa4af" font-size="14" text-anchor="middle">reutiliza</text>
+<rect x="740" y="130" width="112" height="84" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="796" y="166" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">5</text>
+<text x="796" y="194" fill="#9aa4af" font-size="14" text-anchor="middle">reutiliza</text>
+<path d="M90 112 V100 H220 V112" stroke="#d29922" stroke-width="2" fill="none"/>
+<text x="155" y="88" fill="#d29922" font-size="15" font-weight="600" text-anchor="middle">33 ms</text>
+<path d="M90 232 V246 H480 V232" stroke="#3fb950" stroke-width="2" fill="none"/>
+<text x="285" y="272" fill="#3fb950" font-size="15" font-weight="600" text-anchor="middle">100 ms para una detección</text>
+<path d="M480 232 V246 H870 V232" stroke="#3fb950" stroke-width="2" fill="none"/>
+<text x="675" y="272" fill="#3fb950" font-size="15" font-weight="600" text-anchor="middle">100 ms para la siguiente</text>
+<rect x="90" y="304" width="780" height="66" rx="8" fill="#2b2110" stroke="#d29922" stroke-width="1.5"/>
+<text x="480" y="331" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">El costo: en los fotogramas 1 y 2 la caja está atrasada</text>
+<text x="480" y="356" fill="#9aa4af" font-size="15" text-anchor="middle">atraso máximo = velocidad x (N - 1)</text>
+</g>
+</svg>
