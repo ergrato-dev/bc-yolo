@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title">
+<title id="title">Cuadrícula de 4 por 4. El objeto grande recibe 8 casillas, el pequeño recibe 4, incluida la que comparten, y 4 quedan como fondo</title>
+<rect width="960" height="440" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="36" fill="#e6edf3" font-size="20" text-anchor="middle">Cada casilla responde por un objeto o por el fondo</text>
+<rect x="120" y="75" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="160" cy="115" r="11" fill="#58a6ff"/>
+<rect x="200" y="75" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="240" cy="115" r="11" fill="#58a6ff"/>
+<rect x="280" y="75" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="320" cy="115" r="11" fill="#58a6ff"/>
+<rect x="360" y="75" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="400" cy="115" r="5" fill="#6e7681"/>
+<rect x="120" y="155" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="160" cy="195" r="11" fill="#58a6ff"/>
+<rect x="200" y="155" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="240" cy="195" r="11" fill="#58a6ff"/>
+<rect x="280" y="155" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="320" cy="195" r="11" fill="#58a6ff"/>
+<rect x="360" y="155" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="400" cy="195" r="5" fill="#6e7681"/>
+<rect x="120" y="235" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="160" cy="275" r="11" fill="#58a6ff"/>
+<rect x="200" y="235" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="240" cy="275" r="11" fill="#58a6ff"/>
+<rect x="280" y="235" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="320" cy="275" r="11" fill="#3fb950"/>
+<rect x="360" y="235" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="400" cy="275" r="11" fill="#3fb950"/>
+<rect x="120" y="315" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="160" cy="355" r="5" fill="#6e7681"/>
+<rect x="200" y="315" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="240" cy="355" r="5" fill="#6e7681"/>
+<rect x="280" y="315" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="320" cy="355" r="11" fill="#3fb950"/>
+<rect x="360" y="315" width="80" height="80" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="400" cy="355" r="11" fill="#3fb950"/>
+<rect x="122" y="77" width="236" height="236" fill="none" stroke="#58a6ff" stroke-width="4"/>
+<rect x="282" y="237" width="156" height="156" fill="none" stroke="#3fb950" stroke-width="4"/>
+<text x="160" y="420" fill="#9aa4af" font-size="14" text-anchor="middle">4</text><text x="240" y="420" fill="#9aa4af" font-size="14" text-anchor="middle">12</text><text x="320" y="420" fill="#9aa4af" font-size="14" text-anchor="middle">20</text><text x="400" y="420" fill="#9aa4af" font-size="14" text-anchor="middle">28</text>
+<circle cx="540" cy="140" r="11" fill="#58a6ff"/>
+<text x="565" y="145" fill="#e6edf3" font-size="16" text-anchor="start">Objeto grande: 8 casillas</text>
+<circle cx="540" cy="190" r="11" fill="#3fb950"/>
+<text x="565" y="195" fill="#e6edf3" font-size="16" text-anchor="start">Objeto pequeño: 4 casillas</text>
+<circle cx="540" cy="240" r="5" fill="#6e7681"/>
+<text x="565" y="245" fill="#e6edf3" font-size="16" text-anchor="start">Fondo: 4 casillas</text>
+<text x="530" y="310" fill="#9aa4af" font-size="15" text-anchor="start">La casilla (20, 20) está en las dos cajas.</text>
+<text x="530" y="335" fill="#9aa4af" font-size="15" text-anchor="start">La recibe el objeto pequeño.</text>
+</g>
+</svg>

@@ -1,0 +1,71 @@
+{
+  "week": "08",
+  "title": "Arquitectura de YOLO",
+  "checks": [
+    {
+      "description": "assignment.py pasa sus pruebas",
+      "command": "uv run python test_assignment.py",
+      "hint": "2-practicas/02-asignar-casillas.md, paso 3"
+    },
+    {
+      "description": "El mini-detector entrenado encuentra figuras que nunca vio",
+      "command": "uv run python -c \"\nimport numpy as np, torch\nfrom mini_detector import MiniDetector, make_scene, score\nm = MiniDetector(); m.load_state_dict(torch.load('models/mini.pt', weights_only=True))\nr = np.random.default_rng(7)\nassert score(m, [make_scene(r) for _ in range(40)]) > 0.9\n\"",
+      "hint": "2-practicas/03-un-mini-detector.md, paso 3"
+    },
+    {
+      "description": "train.py acepta --base",
+      "command": "uv run python train.py --help | grep -q -- --base",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "description": "compare.py no tiene TODO pendientes",
+      "command": "test -f compare.py && ! grep -qE 'TODO|NotImplementedError' compare.py",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "description": "find_differences encuentra otro dataset y otras opciones",
+      "command": "uv run python -c \"\nfrom compare import find_differences as f\nr = lambda d, e, s: {'dataset': {'sha256': d}, 'settings': {'epochs': e, 'seed': s}}\nassert f(r('x', 5, 0), r('x', 5, 0)) == [] and f(r('x', 5, 0), r('y', 5, 0)) == ['dataset']\nassert sorted(f(r('x', 5, 0), r('y', 6, 1))) == ['dataset', 'epochs', 'seed']\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 1)"
+    },
+    {
+      "description": "compare_missed cuenta omitidos comunes, recuperados y nuevos",
+      "command": "uv run python -c \"\nfrom compare import compare_missed\ne = lambda p, k, x: {'photo': p, 'kind': k, 'box': [x, 0, 9, 9]}\na = [e('a', 'omitido', 0), e('a', 'omitido', 5), e('b', 'omitido', 0), e('c', 'fondo', 0)]\nb = [e('a', 'omitido', 0), e('c', 'omitido', 0), e('b', 'clase', 0)]\nassert compare_missed(a, b) == {'both': 1, 'recovered': 2, 'new': 1}\nassert compare_missed([], []) == {'both': 0, 'recovered': 0, 'new': 0}\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 2)"
+    },
+    {
+      "description": "choose respeta el tiempo y exige la ganancia mínima",
+      "command": "uv run python -c \"\nfrom compare import choose\nm = {'small': {'ms': 120, 'map50_95': 0.75}, 'nano': {'ms': 50, 'map50_95': 0.5}}\nassert choose(m, 200, 0.1) == 'small' and choose(m, 120, 0.25) == 'small'\nassert choose(m, 200, 0.3) == 'nano' and choose(m, 100, 0.1) == 'nano' and choose(m, 10, 0.1) is None\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 3)"
+    },
+    {
+      "description": "El modelo small partió de yolo26s, con el dataset y las opciones de v1",
+      "command": "uv run python -c \"\nimport json\na, b = (json.load(open(f'model_{n}.json')) for n in ('v1', 'small'))\nassert b['base']['sha256'] == '646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b'\nassert a['dataset'] == b['dataset'] and a['settings'] == b['settings']\n\"",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "description": "models/small.pt es el archivo que registra model_small.json",
+      "command": "uv run python -c \"\nimport hashlib, json\nassert hashlib.sha256(open('models/small.pt', 'rb').read()).hexdigest() == json.load(open('model_small.json'))['weights_sha256']\n\"",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "description": "Las métricas de los dos modelos usan los mismos costos y las mismas fotos",
+      "command": "uv run python -c \"\nimport json\nr = {n: json.load(open(f'metrics_{n}.json')) for n in ('v1', 'small', 'hard', 'small_hard')}\nassert all(x['costs'] == r['v1']['costs'] for x in r.values())\nfor a, b in (('v1', 'small'), ('hard', 'small_hard')):\n    assert r[a]['dataset']['sha256'] == r[b]['dataset']['sha256']\n\"",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "description": "comparison.json corresponde a tus modelos actuales",
+      "command": "uv run python -c \"\nimport json\nc = json.load(open('comparison.json'))\nfor name, record, metrics in (('nano', 'v1', 'v1'), ('small', 'small', 'small')):\n    row = c['models'][name]\n    assert row['weights_sha256'] == json.load(open(f'model_{record}.json'))['weights_sha256']\n    assert row['map50_95'] == json.load(open(f'metrics_{metrics}.json'))['map50_95'] and row['ms'] > 0\nassert c['choice'] in ('nano', 'small', None)\n\"",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "description": "Git guarda los registros y el informe, no los pesos",
+      "command": "git ls-files --error-unmatch architecture.py assignment.py mini_detector.py latency.py compare.py comparison.json model_small.json metrics_small.json metrics_small_hard.json model_report.md && test -z \"$(git ls-files models runs output datasets)\"",
+      "hint": "3-proyecto/README.md, paso 7"
+    },
+    {
+      "description": "model_report.md no tiene ningún PENDIENTE",
+      "command": "test -f model_report.md && ! grep -q PENDIENTE model_report.md",
+      "hint": "3-proyecto/README.md, paso 6"
+    }
+  ]
+}

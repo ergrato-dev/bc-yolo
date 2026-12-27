@@ -41,6 +41,7 @@ indirectos están en el `uv.lock` de cada semana.
 | Archivo | Origen | SHA-256 |
 |---|---|---|
 | `yolo26n.pt` | Ultralytics, release `v8.4.0` de `assets` | `9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef` |
+| `yolo26s.pt` | Ultralytics, release `v8.4.0` de `assets` | `646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b` |
 
 ---
 

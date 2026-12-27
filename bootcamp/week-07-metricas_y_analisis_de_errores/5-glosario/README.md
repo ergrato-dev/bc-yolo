@@ -38,4 +38,4 @@
 
 | ← Anterior | Siguiente → |
 |:---|---:|
-| [Webgrafía — Semana 07](../4-recursos/webgrafia/README.md) | [Bootcamp YOLO con Python — Índice de semanas](../../README.md) |
+| [Webgrafía — Semana 07](../4-recursos/webgrafia/README.md) | [Semana 08 — Arquitectura de YOLO](../../week-08-arquitectura_de_yolo/README.md) |

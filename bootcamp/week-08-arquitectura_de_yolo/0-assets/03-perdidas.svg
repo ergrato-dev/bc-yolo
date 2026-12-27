@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title">
+<title id="title">La pérdida de clase corrige las 16 casillas: 4 deben decir el nombre del objeto y 12 deben decir nada. Las de caja corrigen solo las 4 del objeto</title>
+<rect width="960" height="430" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="36" fill="#e6edf3" font-size="20" text-anchor="middle">Qué casillas corrige cada pérdida</text>
+<text x="250" y="80" fill="#e6edf3" font-size="16" text-anchor="middle">Clase: todas</text>
+<rect x="130" y="100" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="160" cy="130" r="11" fill="#d29922"/>
+<rect x="190" y="100" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="220" cy="130" r="11" fill="#d29922"/>
+<rect x="250" y="100" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="280" cy="130" r="11" fill="#d29922"/>
+<rect x="310" y="100" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="340" cy="130" r="11" fill="#d29922"/>
+<rect x="130" y="160" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="160" cy="190" r="11" fill="#d29922"/>
+<rect x="190" y="160" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="220" cy="190" r="11" fill="#3fb950"/>
+<rect x="250" y="160" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="280" cy="190" r="11" fill="#3fb950"/>
+<rect x="310" y="160" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="340" cy="190" r="11" fill="#d29922"/>
+<rect x="130" y="220" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="160" cy="250" r="11" fill="#d29922"/>
+<rect x="190" y="220" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="220" cy="250" r="11" fill="#3fb950"/>
+<rect x="250" y="220" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="280" cy="250" r="11" fill="#3fb950"/>
+<rect x="310" y="220" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="340" cy="250" r="11" fill="#d29922"/>
+<rect x="130" y="280" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="160" cy="310" r="11" fill="#d29922"/>
+<rect x="190" y="280" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="220" cy="310" r="11" fill="#d29922"/>
+<rect x="250" y="280" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="280" cy="310" r="11" fill="#d29922"/>
+<rect x="310" y="280" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="340" cy="310" r="11" fill="#d29922"/>
+<rect x="190" y="160" width="120" height="120" fill="none" stroke="#e6edf3" stroke-width="3"/>
+<text x="710" y="80" fill="#e6edf3" font-size="16" text-anchor="middle">Caja: solo las positivas</text>
+<rect x="590" y="100" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="620" cy="130" r="4" fill="#6e7681"/>
+<rect x="650" y="100" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="680" cy="130" r="4" fill="#6e7681"/>
+<rect x="710" y="100" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="740" cy="130" r="4" fill="#6e7681"/>
+<rect x="770" y="100" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="800" cy="130" r="4" fill="#6e7681"/>
+<rect x="590" y="160" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="620" cy="190" r="4" fill="#6e7681"/>
+<rect x="650" y="160" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="680" cy="190" r="11" fill="#3fb950"/>
+<rect x="710" y="160" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="740" cy="190" r="11" fill="#3fb950"/>
+<rect x="770" y="160" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="800" cy="190" r="4" fill="#6e7681"/>
+<rect x="590" y="220" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="620" cy="250" r="4" fill="#6e7681"/>
+<rect x="650" y="220" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="680" cy="250" r="11" fill="#3fb950"/>
+<rect x="710" y="220" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="740" cy="250" r="11" fill="#3fb950"/>
+<rect x="770" y="220" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="800" cy="250" r="4" fill="#6e7681"/>
+<rect x="590" y="280" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="620" cy="310" r="4" fill="#6e7681"/>
+<rect x="650" y="280" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="680" cy="310" r="4" fill="#6e7681"/>
+<rect x="710" y="280" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="740" cy="310" r="4" fill="#6e7681"/>
+<rect x="770" y="280" width="60" height="60" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="800" cy="310" r="4" fill="#6e7681"/>
+<rect x="650" y="160" width="120" height="120" fill="none" stroke="#e6edf3" stroke-width="3"/>
+<circle cx="190" cy="390" r="9" fill="#3fb950"/>
+<text x="208" y="395" fill="#9aa4af" font-size="15" text-anchor="start">debe decir "taza"</text>
+<circle cx="390" cy="390" r="9" fill="#d29922"/>
+<text x="408" y="395" fill="#9aa4af" font-size="15" text-anchor="start">debe decir "nada"</text>
+<circle cx="600" cy="390" r="4" fill="#6e7681"/>
+<text x="614" y="395" fill="#9aa4af" font-size="15" text-anchor="start">no se corrige</text>
+</g>
+</svg>

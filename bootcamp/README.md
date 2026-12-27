@@ -19,7 +19,7 @@ enlace.
 | [05](week-05-captura_privacidad_y_etiquetado/README.md) | [Captura, privacidad y etiquetado](week-05-captura_privacidad_y_etiquetado/README.md) | ✅ |
 | [06](week-06-transfer_learning_y_primer_entrenamiento/README.md) | [Transfer learning y primer entrenamiento](week-06-transfer_learning_y_primer_entrenamiento/README.md) | ✅ |
 | [07](week-07-metricas_y_analisis_de_errores/README.md) | [Métricas y análisis de errores](week-07-metricas_y_analisis_de_errores/README.md) | ✅ |
-| 08 | Arquitectura de YOLO | ⬜ |
+| [08](week-08-arquitectura_de_yolo/README.md) | [Arquitectura de YOLO](week-08-arquitectura_de_yolo/README.md) | ✅ |
 
 ## Fase 3 — Nivel avanzado (09-12, 40 h)
 

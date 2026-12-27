@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="title">
+<title id="title">El backbone reduce la foto de 640 a mapas de 80, 40 y 20. El cuello los une de 20 a 80 y de vuelta a 20. La cabeza responde en los tres tamaños</title>
+<rect width="960" height="470" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4af"/></marker></defs>
+<text x="155" y="40" fill="#58a6ff" font-size="20" text-anchor="middle">Backbone</text>
+<text x="490" y="40" fill="#3fb950" font-size="20" text-anchor="middle">Cuello</text>
+<text x="845" y="40" fill="#d29922" font-size="20" text-anchor="middle">Cabeza</text>
+<rect x="70" y="65" width="170" height="55" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+<text x="155" y="89.5" fill="#e6edf3" font-size="15" text-anchor="middle">Foto</text>
+<text x="155" y="109.5" fill="#9aa4af" font-size="13" text-anchor="middle">640 x 640</text>
+<path d="M155 120 V148" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<rect x="70" y="150" width="170" height="60" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+<text x="155" y="177" fill="#e6edf3" font-size="15" text-anchor="middle">80 x 80</text>
+<text x="155" y="197" fill="#9aa4af" font-size="13" text-anchor="middle">capa 4: dónde</text>
+<path d="M155 210 V263" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<rect x="70" y="265" width="170" height="60" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+<text x="155" y="292" fill="#e6edf3" font-size="15" text-anchor="middle">40 x 40</text>
+<text x="155" y="312" fill="#9aa4af" font-size="13" text-anchor="middle">capa 6</text>
+<path d="M155 325 V378" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<rect x="70" y="380" width="170" height="60" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+<text x="155" y="407" fill="#e6edf3" font-size="15" text-anchor="middle">20 x 20</text>
+<text x="155" y="427" fill="#9aa4af" font-size="13" text-anchor="middle">capa 10: qué</text>
+<path d="M240 180 H543" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<path d="M240 295 H308" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<path d="M240 410 H543" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<rect x="310" y="265" width="150" height="60" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+<text x="385" y="292" fill="#e6edf3" font-size="15" text-anchor="middle">40 x 40</text>
+<text x="385" y="312" fill="#9aa4af" font-size="13" text-anchor="middle">capa 13</text>
+<path d="M275 410 V350 H385 V327" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<path d="M385 265 V215 H590 V212" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<rect x="545" y="150" width="150" height="60" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+<text x="620" y="177" fill="#e6edf3" font-size="15" text-anchor="middle">80 x 80</text>
+<text x="620" y="197" fill="#9aa4af" font-size="13" text-anchor="middle">capa 16</text>
+<path d="M650 210 V263" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<path d="M460 295 H543" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<rect x="545" y="265" width="150" height="60" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+<text x="620" y="292" fill="#e6edf3" font-size="15" text-anchor="middle">40 x 40</text>
+<text x="620" y="312" fill="#9aa4af" font-size="13" text-anchor="middle">capa 19</text>
+<path d="M620 325 V378" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<rect x="545" y="380" width="150" height="60" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+<text x="620" y="407" fill="#e6edf3" font-size="15" text-anchor="middle">20 x 20</text>
+<text x="620" y="427" fill="#9aa4af" font-size="13" text-anchor="middle">capa 22</text>
+<path d="M695 180 H758" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<path d="M695 295 H758" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<path d="M695 410 H758" fill="none" stroke="#9aa4af" stroke-width="2" marker-end="url(#a)"/>
+<rect x="760" y="150" width="170" height="60" rx="6" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+<text x="845" y="177" fill="#e6edf3" font-size="15" text-anchor="middle">clase y caja</text>
+<text x="845" y="197" fill="#9aa4af" font-size="13" text-anchor="middle">6400 casillas</text>
+<rect x="760" y="265" width="170" height="60" rx="6" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+<text x="845" y="292" fill="#e6edf3" font-size="15" text-anchor="middle">clase y caja</text>
+<text x="845" y="312" fill="#9aa4af" font-size="13" text-anchor="middle">1600 casillas</text>
+<rect x="760" y="380" width="170" height="60" rx="6" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+<text x="845" y="407" fill="#e6edf3" font-size="15" text-anchor="middle">clase y caja</text>
+<text x="845" y="427" fill="#9aa4af" font-size="13" text-anchor="middle">400 casillas</text>
+</g>
+</svg>
