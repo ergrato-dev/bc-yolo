@@ -1,0 +1,76 @@
+{
+  "week": "10",
+  "title": "Mejorar los datos",
+  "checks": [
+    {
+      "description": "audit.py calcula el tamaño que ve la red",
+      "command": "uv run python -c \"\nfrom audit import seen_size\nw, h = seen_size((0.5, 0.5, 0.1, 0.2), 3200, 2400, 640)\nassert round(w) == 64 and round(h) == 96\n\"",
+      "hint": "2-practicas/01-radiografia-del-dataset.md, paso 1"
+    },
+    {
+      "description": "tiles.py pasa sus pruebas",
+      "command": "uv run python test_tiles.py",
+      "hint": "2-practicas/02-detectar-por-recortes.md, pasos 2 y 3"
+    },
+    {
+      "description": "clip está fijado a un commit y open_vocab.py entiende las frases",
+      "command": "grep -qE 'CLIP.*rev = \"[0-9a-f]{40}\"' pyproject.toml && uv run python -c \"\nfrom open_vocab import read_prompts\nassert read_prompts(['taza=white cup', 'taza=mug'], ['taza']) == {'white cup': 'taza', 'mug': 'taza'}\n\"",
+      "hint": "2-practicas/03-buscar-con-palabras.md, pasos 1 y 3"
+    },
+    {
+      "description": "select_photos.py mide la duda y respeta el tope por sesión",
+      "command": "uv run python -c \"\nfrom select_photos import doubt, pick\nassert abs(doubt([0.8, 0.99]) - 0.4) < 1e-6 and doubt([]) == 1 and doubt([0.05]) == 1\nd = {'a__1.jpg': 0.9, 'a__2.jpg': 0.8, 'a__3.jpg': 0.7, 'b__1.jpg': 0.2, 'b__2.jpg': 0.1}\nr = pick(d, 4, 2, 1, 0)\nassert len(r) == 4 and [n for n in r if r[n] == 'duda'] == ['a__1.jpg', 'a__2.jpg', 'b__1.jpg']\n\"",
+      "hint": "2-practicas/04-elegir-que-etiquetar.md, paso 1"
+    },
+    {
+      "description": "selection.json tiene 10 fotos o más, de 2 sesiones nuevas o más",
+      "command": "uv run python -c \"\nimport json\ns = {n.split('__')[0] for n in json.load(open('selection.json'))['photos']}\nassert len(json.load(open('selection.json'))['photos']) >= 10 and len(s) >= 2\nassert not s & set(json.load(open('dataset_v1.json'))['sessions'])\n\"",
+      "hint": "2-practicas/04-elegir-que-etiquetar.md, paso 3"
+    },
+    {
+      "description": "grow_dataset.py no tiene TODO pendientes",
+      "command": "test -f grow_dataset.py && ! grep -q 'TODO' grow_dataset.py",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "description": "find_leaks encuentra fotos de sesiones de val y test",
+      "command": "uv run python -c \"\nfrom grow_dataset import find_leaks\ns = {'a': 'train', 'b': 'val', 'c': 'test'}\nassert find_leaks(['a__1.jpg', 'b__1.jpg', 'c__2.jpg', 'd__1.jpg'], s) == ['b__1.jpg', 'c__2.jpg'] and find_leaks(['d__1.jpg'], s) == []\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 1)"
+    },
+    {
+      "description": "changed_files y class_shares responden bien",
+      "command": "uv run python -c \"\nfrom grow_dataset import changed_files, class_shares\nassert changed_files({'a': '1', 'b': '2', 'c': '3'}, {'a': '1', 'b': '9', 'd': '4'}) == ['b', 'c', 'd'] and changed_files({'a': '1'}, {'a': '1'}) == []\nassert class_shares({'x': 1, 'y': 2}) == {'x': 0.33, 'y': 0.67} and class_shares({'x': 0}) == {'x': 0}\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 2 y 3)"
+    },
+    {
+      "description": "datasets/v2 es v1 más las fotos elegidas, con val y test iguales",
+      "command": "uv run python -c \"\nimport json\nfrom dataset import DATASETS_DIR\nfrom grow_dataset import file_hashes\nfrom train import load_dataset\na, b = load_dataset('v1'), load_dataset('v2')\nassert file_hashes(DATASETS_DIR / 'v1') == file_hashes(DATASETS_DIR / 'v2')\nassert b['added'] == sorted(json.load(open('selection.json'))['photos'])\nassert b['photos']['train'] == a['photos']['train'] + len(b['added'])\n\"",
+      "hint": "3-proyecto/README.md, paso 3"
+    },
+    {
+      "description": "ablation.py compara datasets y el plan anterior sigue funcionando",
+      "command": "uv run python ablation.py --plan experiments_data.toml --dry-run | grep -q -- '--data v2$' && uv run python ablation.py --dry-run > /dev/null",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "description": "decision_data.json sale de tu regla y del plan de datos",
+      "command": "uv run python -c \"\nimport json\nfrom ablation import read_plan, run_name\nfrom tracker import decide\np, d = read_plan('experiments_data.toml'), json.load(open('decision_data.json'))\ns, names = d['summary'], [e['name'] for e in p['experiments']]\nassert len(p['seeds']) >= 2 and d['base'] == names[0] and all(list(rows) == names for rows in s.values())\nassert d['winner'] == decide(s[d['target']], s[d['guard']], d['base'], d['min_gain'])\nassert d['v3'] == run_name(d['winner'] or d['base'], p['seeds'][0])\n\"",
+      "hint": "3-proyecto/README.md, paso 6"
+    },
+    {
+      "description": "models/v3.pt es el entrenamiento que señala decision_data.json, y sus métricas son suyas",
+      "command": "uv run python -c \"\nimport csv, hashlib, json\nh = hashlib.sha256(open('models/v3.pt', 'rb').read()).hexdigest()\nd = json.load(open('decision_data.json'))['v3']\nassert h in {r['weights_sha256'] for r in csv.DictReader(open('experiments.csv', encoding='utf-8')) if r['name'] + '_s' + r['seed'] == d}\nassert all(json.load(open(f))['weights_sha256'] == h for f in ('model_v3.json', 'metrics_v3.json', 'metrics_v3_hard.json'))\n\"",
+      "hint": "3-proyecto/README.md, paso 7"
+    },
+    {
+      "description": "Git guarda el código, los planes y los resultados, no las fotos ni los pesos",
+      "command": "git ls-files --error-unmatch audit.py make_far.py tiles.py test_tiles.py open_vocab.py select_photos.py grow_dataset.py selection.json experiments_data.toml dataset_v2.json decision_data.json model_v3.json metrics_v3.json metrics_v3_hard.json data_report.md && test -z \"$(git ls-files models runs output datasets photos)\"",
+      "hint": "3-proyecto/README.md, paso 9"
+    },
+    {
+      "description": "data_report.md no tiene ningún PENDIENTE",
+      "command": "test -f data_report.md && ! grep -q PENDIENTE data_report.md",
+      "hint": "3-proyecto/README.md, paso 8"
+    }
+  ]
+}

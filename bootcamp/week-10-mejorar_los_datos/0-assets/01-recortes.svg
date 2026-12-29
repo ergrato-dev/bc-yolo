@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title">
+<title id="title">La foto completa se encoge y los objetos llegan diminutos a la red. Los recortes, que se solapan, los conservan grandes</title>
+<rect width="960" height="400" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="34" fill="#e6edf3" font-size="20" text-anchor="middle">La misma entrada, dos maneras de llenarla</text>
+<text x="220" y="72" fill="#e6edf3" font-size="15" text-anchor="middle">Foto grande</text>
+<rect x="40" y="90" width="360" height="240" fill="#161b22" stroke="#9aa4af" stroke-width="2" />
+<rect x="88" y="122" width="24" height="16" fill="#d29922" stroke="#d29922" stroke-width="2" />
+<rect x="203" y="157" width="24" height="16" fill="#d29922" stroke="#d29922" stroke-width="2" />
+<rect x="298" y="127" width="24" height="16" fill="#d29922" stroke="#d29922" stroke-width="2" />
+<rect x="128" y="242" width="24" height="16" fill="#d29922" stroke="#d29922" stroke-width="2" />
+<rect x="243" y="267" width="24" height="16" fill="#d29922" stroke="#d29922" stroke-width="2" />
+<rect x="348" y="232" width="24" height="16" fill="#d29922" stroke="#d29922" stroke-width="2" />
+<rect x="40" y="90" width="150" height="150" fill="none" stroke="#58a6ff" stroke-width="3" />
+<rect x="145" y="90" width="150" height="150" fill="none" stroke="#3fb950" stroke-width="3" />
+<rect x="145" y="90" width="45" height="150" fill="#58a6ff" stroke="none" stroke-width="0" fill-opacity="0.25"/>
+<text x="220" y="356" fill="#9aa4af" font-size="14" text-anchor="middle">Franja azul: el solape de dos recortes vecinos</text>
+<text x="580" y="72" fill="#e6edf3" font-size="15" text-anchor="middle">Foto completa en la red</text>
+<rect x="500" y="90" width="160" height="160" fill="#161b22" stroke="#9aa4af" stroke-width="2" />
+<rect x="521.6666666666666" y="131.27777777777777" width="10" height="7" fill="#d29922" stroke="#d29922" stroke-width="1" />
+<rect x="572.7777777777778" y="146.83333333333334" width="10" height="7" fill="#d29922" stroke="#d29922" stroke-width="1" />
+<rect x="615" y="133.5" width="10" height="7" fill="#d29922" stroke="#d29922" stroke-width="1" />
+<rect x="539.4444444444445" y="184.61111111111111" width="10" height="7" fill="#d29922" stroke="#d29922" stroke-width="1" />
+<rect x="590.5555555555555" y="195.72222222222223" width="10" height="7" fill="#d29922" stroke="#d29922" stroke-width="1" />
+<rect x="637.2222222222222" y="180.16666666666669" width="10" height="7" fill="#d29922" stroke="#d29922" stroke-width="1" />
+<text x="580" y="276" fill="#9aa4af" font-size="14" text-anchor="middle">Objetos diminutos</text>
+<text x="580" y="298" fill="#f85149" font-size="15" text-anchor="middle">8 de 37 aciertos</text>
+<text x="820" y="72" fill="#e6edf3" font-size="15" text-anchor="middle">Un recorte en la red</text>
+<rect x="740" y="90" width="160" height="160" fill="#161b22" stroke="#58a6ff" stroke-width="3" />
+<rect x="791" y="123.66666666666666" width="26" height="17" fill="#d29922" stroke="#d29922" stroke-width="1" />
+<text x="820" y="276" fill="#9aa4af" font-size="14" text-anchor="middle">Conservan su tamaño</text>
+<text x="820" y="298" fill="#3fb950" font-size="15" text-anchor="middle">37 de 37 aciertos</text>
+<text x="740" y="356" fill="#9aa4af" font-size="14" text-anchor="middle">Resultados de la práctica 02, con el mismo modelo</text>
+<text x="740" y="378" fill="#d29922" font-size="14" text-anchor="middle">Costo: una inferencia por recorte</text>
+</g>
+</svg>

@@ -40,4 +40,4 @@
 
 | ← Anterior | Siguiente → |
 |:---|---:|
-| [Webgrafía — Semana 09](../4-recursos/webgrafia/README.md) | [Bootcamp YOLO con Python — Índice de semanas](../../README.md) |
+| [Webgrafía — Semana 09](../4-recursos/webgrafia/README.md) | [Semana 10 — Mejorar los datos](../../week-10-mejorar_los_datos/README.md) |
