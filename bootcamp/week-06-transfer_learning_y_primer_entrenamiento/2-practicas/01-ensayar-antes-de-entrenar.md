@@ -64,7 +64,7 @@ from ultralytics import YOLO
 
 BASE = "models/yolo26n.pt"
 VARIANTS = {
-    "check": {"start": BASE, "epochs": 1},
+    "check": {"start": BASE, "epochs": 1, "close_mosaic": 0},
     "pretrained": {"start": BASE},
     "frozen": {"start": BASE, "freeze": 10},
     "scratch": {"start": "yolo26n.yaml"},
@@ -97,6 +97,7 @@ Hoy usas `check`. Las demás variantes son de las prácticas 02 y 03. Sin la opc
 hay y, si no, la CPU: por eso el mismo programa sirve después en Colab.
 
 - `{"epochs": 30, **VARIANTS[name]}` une dos diccionarios. Si la variante trae `epochs`, gana la suya.
+- `close_mosaic: 0` deja activo el mosaico. Ultralytics lo apaga en las 10 últimas épocas, y con una sola no lo verías.
 - `imgsz=320` reduce el trabajo a la cuarta parte frente a 640. Aquí comparas; el modelo bueno se entrena después.
 - `.pt` trae pesos aprendidos. `.yaml` solo describe las capas: los pesos empiezan al azar.
 
