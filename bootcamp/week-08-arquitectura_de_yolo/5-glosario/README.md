@@ -48,4 +48,4 @@
 
 | ← Anterior | Siguiente → |
 |:---|---:|
-| [Webgrafía — Semana 08](../4-recursos/webgrafia/README.md) | [Bootcamp YOLO con Python — Índice de semanas](../../README.md) |
+| [Webgrafía — Semana 08](../4-recursos/webgrafia/README.md) | [Semana 09 — Aumento de datos, hiperparámetros y experimentos](../../week-09-aumento_de_datos_y_experimentos/README.md) |

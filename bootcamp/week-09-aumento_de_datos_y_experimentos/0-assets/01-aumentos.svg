@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" role="img" aria-labelledby="title">
+<title id="title">Una caja en la foto original, con otra luz, reflejada y dentro de un mosaico. Con la luz no cambia, con el espejo pasa al otro lado y en el mosaico mide la mitad</title>
+<rect width="960" height="310" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="34" fill="#e6edf3" font-size="20" text-anchor="middle">La foto cambia. ¿Y la caja?</text>
+<text x="132" y="74" fill="#e6edf3" font-size="16" text-anchor="middle" font-weight="600">Original</text>
+<rect x="32" y="90" width="200" height="150" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+<rect x="72" y="135" width="40" height="60" fill="#d2a8ff"/>
+<rect x="72" y="135" width="40" height="60" fill="none" stroke="#58a6ff" stroke-width="3"/>
+<text x="132" y="266" fill="#9aa4af" font-size="14" text-anchor="middle">centro (0,3 ; 0,5)</text>
+<text x="132" y="286" fill="#9aa4af" font-size="14" text-anchor="middle">tamaño 0,2 × 0,4</text>
+<text x="364" y="74" fill="#e6edf3" font-size="16" text-anchor="middle" font-weight="600">Luz</text>
+<rect x="264" y="90" width="200" height="150" fill="#0a0d12" stroke="#30363d" stroke-width="1.5"/>
+<rect x="304" y="135" width="40" height="60" fill="#3a3f46"/>
+<rect x="304" y="135" width="40" height="60" fill="none" stroke="#58a6ff" stroke-width="3"/>
+<text x="364" y="266" fill="#9aa4af" font-size="14" text-anchor="middle">la caja no cambia</text>
+<text x="596" y="74" fill="#e6edf3" font-size="16" text-anchor="middle" font-weight="600">Espejo</text>
+<rect x="496" y="90" width="200" height="150" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+<rect x="616" y="135" width="40" height="60" fill="#d2a8ff"/>
+<rect x="616" y="135" width="40" height="60" fill="none" stroke="#58a6ff" stroke-width="3"/>
+<text x="596" y="266" fill="#9aa4af" font-size="14" text-anchor="middle">centro (0,7 ; 0,5)</text>
+<text x="596" y="286" fill="#9aa4af" font-size="14" text-anchor="middle">tamaño igual</text>
+<text x="828" y="74" fill="#e6edf3" font-size="16" text-anchor="middle" font-weight="600">Mosaico</text>
+<rect x="728" y="90" width="200" height="150" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+<line x1="828" y1="90" x2="828" y2="240" stroke="#6e7681" stroke-width="1.5"/>
+<line x1="728" y1="165" x2="928" y2="165" stroke="#6e7681" stroke-width="1.5"/>
+<rect x="748" y="112.5" width="20" height="30" fill="#d2a8ff"/>
+<rect x="748" y="112.5" width="20" height="30" fill="none" stroke="#58a6ff" stroke-width="3"/>
+<text x="878" y="132" fill="#9aa4af" font-size="14" text-anchor="middle">foto 2</text>
+<text x="778" y="207" fill="#9aa4af" font-size="14" text-anchor="middle">foto 3</text>
+<text x="878" y="207" fill="#9aa4af" font-size="14" text-anchor="middle">foto 4</text>
+<text x="828" y="266" fill="#9aa4af" font-size="14" text-anchor="middle">centro (0,15 ; 0,25)</text>
+<text x="828" y="286" fill="#9aa4af" font-size="14" text-anchor="middle">tamaño 0,1 × 0,2</text>
+</g>
+</svg>

@@ -25,7 +25,7 @@ enlace.
 
 | Semana | Tema | Estado |
 |:--:|---|:--:|
-| 09 | Aumento de datos, hiperparámetros y experimentos | ⬜ |
+| [09](week-09-aumento_de_datos_y_experimentos/README.md) | [Aumento de datos, hiperparámetros y experimentos](week-09-aumento_de_datos_y_experimentos/README.md) | ✅ |
 | 10 | Mejorar los datos | ⬜ |
 | 11 | Segmentación, pose, cajas orientadas y transformers | ⬜ |
 | 12 | Tracking y analítica de video | ⬜ |

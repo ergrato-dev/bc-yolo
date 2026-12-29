@@ -1,0 +1,23 @@
+# Base de datos de experimentos. Se copia a ~/code/vision/tracking/compose.yaml
+name: vision-tracking
+
+services:
+  db:
+    image: postgres:18.7-alpine3.24
+    ports:
+      # Impacto: con 127.0.0.1 solo entra este equipo. El 5433 evita chocar con otro PostgreSQL.
+      - "127.0.0.1:5433:5432"
+    environment:
+      POSTGRES_DB: ${PGDATABASE:?falta en .env}
+      POSTGRES_USER: ${PGUSER:?falta en .env}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?falta en .env}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      retries: 20
+
+# El volumen conserva las tablas aunque borres el contenedor.
+volumes:
+  db:

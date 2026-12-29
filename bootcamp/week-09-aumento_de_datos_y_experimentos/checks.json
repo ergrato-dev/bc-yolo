@@ -1,0 +1,76 @@
+{
+  "week": "09",
+  "title": "Aumento de datos, hiperparámetros y experimentos",
+  "checks": [
+    {
+      "description": "augment.py pasa sus pruebas",
+      "command": "uv run python test_augment.py",
+      "hint": "2-practicas/01-ver-los-aumentos.md, paso 2"
+    },
+    {
+      "description": "train.py acepta --set y rechaza opciones desconocidas",
+      "command": "uv run python train.py --help | grep -q -- --set && uv run python train.py --set hue=3 2>&1 | grep -q 'hue no está'",
+      "hint": "2-practicas/02-lanzar-los-experimentos.md, paso 1"
+    },
+    {
+      "description": "El plan tiene al menos 3 experimentos y 2 semillas",
+      "command": "uv run python -c \"\nfrom ablation import read_plan\np = read_plan()\nassert len(p['experiments']) >= 3 and len(p['seeds']) >= 2\n\"",
+      "hint": "2-practicas/02-lanzar-los-experimentos.md, paso 2"
+    },
+    {
+      "description": "La base de datos solo escucha en 127.0.0.1 y git ignora sus claves",
+      "command": "docker compose --env-file tracking/.env -f tracking/compose.yaml config --format json | python3 -c \"import json, sys; p = json.load(sys.stdin)['services']['db']['ports']; assert p and all(x.get('host_ip') == '127.0.0.1' for x in p)\" && git check-ignore -q tracking/.env",
+      "hint": "2-practicas/03-postgresql-en-docker.md, pasos 1 a 3"
+    },
+    {
+      "description": "Todas las tablas y columnas tienen descripción",
+      "command": "uv run --env-file tracking/.env python test_schema.py",
+      "hint": "2-practicas/03-postgresql-en-docker.md, pasos 4 y 6"
+    },
+    {
+      "description": "tracker.py no tiene TODO pendientes",
+      "command": "test -f tracker.py && ! grep -qE 'TODO|NotImplementedError' tracker.py",
+      "hint": "3-proyecto/README.md, paso 2"
+    },
+    {
+      "description": "check_run encuentra otra semilla, otra opción, otra base y otros pesos",
+      "command": "uv run python -c \"\nfrom tracker import check_run as c\nr = {'base': {'file': 'n.pt'}, 'dataset': {'version': 'v1'}, 'settings': {'epochs': 5, 'seed': 0}, 'tuning': {'hsv_v': 0.4, 'mosaic': 1.0}, 'weights_sha256': 'x'}\ns, m = {'weights_sha256': 'x'}, {'base': 'models/n.pt', 'data': 'v1', 'epochs': 5}\nassert c(r, s, 'x', m, {}, 0) == [] and c(r, s, 'x', m, {'mosaic': 1.0}, 0) == []\nassert c(r, s, 'x', m, {}, 1) == ['seed'] and c(r, s, 'x', m, {'hsv_v': 0.8}, 0) == ['hsv_v']\nassert c(r, s, 'y', m, {}, 0) == ['weights'] and c(r, {'weights_sha256': 'z'}, 'x', m, {}, 0) == ['weights']\nassert sorted(c(r, s, 'x', {'base': 'models/s.pt', 'data': 'v2', 'epochs': 6}, {}, 0)) == ['base', 'data', 'epochs']\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 1)"
+    },
+    {
+      "description": "La consulta SUMMARY coincide con experiments.csv",
+      "command": "uv run --env-file tracking/.env python -c \"\nimport csv, psycopg\nfrom tracker import summarize\nrows = list(csv.DictReader(open('experiments.csv', encoding='utf-8')))\nwith psycopg.connect() as connection:\n    for folder in ('v1', 'hard'):\n        found = summarize(connection, folder)\n        assert list(found) == list(dict.fromkeys(r['name'] for r in rows))\n        for name, row in found.items():\n            notes = [float(r['map50_95']) for r in rows if r['name'] == name and r['folder'] == folder]\n            assert (row['runs'], row['low'], row['high']) == (len(notes), min(notes), max(notes))\n            assert abs(row['mean'] - sum(notes) / len(notes)) < 0.0002\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 2)"
+    },
+    {
+      "description": "decide exige las tres condiciones",
+      "command": "uv run python -c \"\nfrom tracker import decide\nr = lambda low, mean, high: {'low': low, 'mean': mean, 'high': high}\nb, ok = r(0.5, 0.55, 0.6), {'b': r(0.8, 0.8, 0.8), 'x': r(0.8, 0.79, 0.8), 'y': r(0.8, 0.8, 0.8)}\nassert decide({'b': b, 'x': r(0.65, 0.7, 0.75)}, ok, 'b', 0.05) == 'x'\nassert decide({'b': b, 'x': r(0.6, 0.7, 0.75)}, ok, 'b', 0.05) is None\nassert decide({'b': b, 'x': r(0.61, 0.62, 0.63)}, ok, 'b', 0.1) is None\nassert decide({'b': b, 'x': r(0.65, 0.7, 0.75)}, ok | {'x': r(0.7, 0.7, 0.7)}, 'b', 0.05) is None\nassert decide({'b': b, 'x': r(0.65, 0.7, 0.75), 'y': r(0.65, 0.72, 0.75)}, ok, 'b', 0.05) == 'y'\n\"",
+      "hint": "3-proyecto/README.md, paso 2 (TODO 3)"
+    },
+    {
+      "description": "experiments.csv tiene todos los entrenamientos del plan",
+      "command": "uv run python -c \"\nimport csv\nfrom ablation import read_plan\np = read_plan()\nrows = {(r['name'], int(r['seed']), r['folder']) for r in csv.DictReader(open('experiments.csv', encoding='utf-8'))}\nassert rows >= {(e['name'], s, f) for e in p['experiments'] for s in p['seeds'] for f in ('v1', 'hard')}\n\"",
+      "hint": "3-proyecto/README.md, pasos 3 y 4"
+    },
+    {
+      "description": "decision.json sale de tu regla y del plan actual",
+      "command": "uv run python -c \"\nimport json\nfrom ablation import read_plan, run_name\nfrom tracker import decide\np, d = read_plan(), json.load(open('decision.json'))\ns = d['summary']\nassert d['base'] == p['experiments'][0]['name']\nassert d['winner'] == decide(s[d['target']], s[d['guard']], d['base'], d['min_gain'])\nassert d['v2'] == run_name(d['winner'] or d['base'], p['seeds'][0])\n\"",
+      "hint": "3-proyecto/README.md, paso 4"
+    },
+    {
+      "description": "models/v2.pt es el entrenamiento que señala decision.json, y sus métricas son suyas",
+      "command": "uv run python -c \"\nimport csv, hashlib, json\nh = hashlib.sha256(open('models/v2.pt', 'rb').read()).hexdigest()\nd = json.load(open('decision.json'))['v2']\nassert h in {r['weights_sha256'] for r in csv.DictReader(open('experiments.csv', encoding='utf-8')) if r['name'] + '_s' + r['seed'] == d}\nassert all(json.load(open(f))['weights_sha256'] == h for f in ('model_v2.json', 'metrics_v2.json', 'metrics_v2_hard.json'))\n\"",
+      "hint": "3-proyecto/README.md, paso 5"
+    },
+    {
+      "description": "Git guarda el plan, los resultados y el informe, no los pesos ni las claves",
+      "command": "git ls-files --error-unmatch augment.py ablation.py score_runs.py tracker.py test_schema.py experiments.toml experiments.csv decision.json tracking/schema.sql model_v2.json metrics_v2.json metrics_v2_hard.json experiment_report.md && test -z \"$(git ls-files models runs output datasets tracking/.env)\"",
+      "hint": "3-proyecto/README.md, paso 7"
+    },
+    {
+      "description": "experiment_report.md no tiene ningún PENDIENTE",
+      "command": "test -f experiment_report.md && ! grep -q PENDIENTE experiment_report.md",
+      "hint": "3-proyecto/README.md, paso 6"
+    }
+  ]
+}

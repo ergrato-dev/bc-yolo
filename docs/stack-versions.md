@@ -1,6 +1,6 @@
 # Versiones del stack
 
-Última revisión: 2026-12-26.
+Última revisión: 2026-12-28.
 
 ## Reglas
 
@@ -21,6 +21,7 @@
 | opencv-python | 5.1.0.95 | 2026-11-17 |
 | numpy | 2.5.5 | 2026-11-15 |
 | pillow | 13.0.0 | 2026-10-16 |
+| psycopg y psycopg-binary | 3.3.10 | 2026-12-08 |
 | Label Studio (imagen `heartexlabs/label-studio`) | 1.23.2 | 2026-09-29 |
 | PostgreSQL (imagen `postgres`) | 18.7-alpine3.24 | 2026-12-16 |
 
@@ -34,7 +35,7 @@ indirectos están en el `uv.lock` de cada semana.
 
 | Aviso | Paquete | Gravedad | Análisis |
 |---|---|:--:|---|
-| [GHSA-rr9w-vmjp-9cg9](https://osv.dev/vulnerability/GHSA-rr9w-vmjp-9cg9) | pillow 13.0.0 | Moderada | Una división o módulo con `ImageMath` sobre una imagen manipulada puede cerrar el programa. No hay versión corregida al 2026-12-26. El bootcamp no usa `ImageMath`. Se revisa antes de cada semana |
+| [GHSA-rr9w-vmjp-9cg9](https://osv.dev/vulnerability/GHSA-rr9w-vmjp-9cg9) | pillow 13.0.0 | Moderada | Una división o módulo con `ImageMath` sobre una imagen manipulada puede cerrar el programa. No hay versión corregida al 2026-12-28. El bootcamp no usa `ImageMath`. Se revisa antes de cada semana |
 
 ## Modelos
 

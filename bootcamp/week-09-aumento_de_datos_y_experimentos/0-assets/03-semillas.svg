@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 365" role="img" aria-labelledby="title">
+<title id="title">Notas en hard de base, light y no_mosaic con tres semillas. La media de light es la mayor, pero su peor semilla, 0,9755, no supera a la mejor de base, 0,9763</title>
+<rect width="960" height="365" fill="#0d1117"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="34" fill="#e6edf3" font-size="20" text-anchor="middle">light tiene mejor media. ¿Alcanza?</text>
+<line x1="230" y1="65" x2="230" y2="265" stroke="#21262d" stroke-width="1.5"/>
+<text x="230" y="288" fill="#9aa4af" font-size="13" text-anchor="middle">0,86</text>
+<line x1="324.3" y1="65" x2="324.3" y2="265" stroke="#21262d" stroke-width="1.5"/>
+<text x="324.3" y="288" fill="#9aa4af" font-size="13" text-anchor="middle">0,88</text>
+<line x1="418.6" y1="65" x2="418.6" y2="265" stroke="#21262d" stroke-width="1.5"/>
+<text x="418.6" y="288" fill="#9aa4af" font-size="13" text-anchor="middle">0,90</text>
+<line x1="512.9" y1="65" x2="512.9" y2="265" stroke="#21262d" stroke-width="1.5"/>
+<text x="512.9" y="288" fill="#9aa4af" font-size="13" text-anchor="middle">0,92</text>
+<line x1="607.1" y1="65" x2="607.1" y2="265" stroke="#21262d" stroke-width="1.5"/>
+<text x="607.1" y="288" fill="#9aa4af" font-size="13" text-anchor="middle">0,94</text>
+<line x1="701.4" y1="65" x2="701.4" y2="265" stroke="#21262d" stroke-width="1.5"/>
+<text x="701.4" y="288" fill="#9aa4af" font-size="13" text-anchor="middle">0,96</text>
+<line x1="795.7" y1="65" x2="795.7" y2="265" stroke="#21262d" stroke-width="1.5"/>
+<text x="795.7" y="288" fill="#9aa4af" font-size="13" text-anchor="middle">0,98</text>
+<line x1="890" y1="65" x2="890" y2="265" stroke="#21262d" stroke-width="1.5"/>
+<text x="890" y="288" fill="#9aa4af" font-size="13" text-anchor="middle">1,00</text>
+<line x1="778.3" y1="58" x2="778.3" y2="265" stroke="#d29922" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="205" y="100" fill="#9aa4af" font-size="16" text-anchor="end">base</text>
+<line x1="589.7" y1="95" x2="778.3" y2="95" stroke="#9aa4af" stroke-width="3"/>
+<circle cx="778.3" cy="95" r="7" fill="#9aa4af"/>
+<circle cx="589.7" cy="95" r="7" fill="#9aa4af"/>
+<circle cx="746.2" cy="95" r="7" fill="#9aa4af"/>
+<line x1="706.1" y1="79" x2="706.1" y2="111" stroke="#e6edf3" stroke-width="3"/>
+<text x="205" y="170" fill="#58a6ff" font-size="16" text-anchor="end">light</text>
+<line x1="774.5" y1="165" x2="822.6" y2="165" stroke="#58a6ff" stroke-width="3"/>
+<circle cx="822.6" cy="165" r="7" fill="#58a6ff"/>
+<circle cx="774.5" cy="165" r="7" fill="#58a6ff"/>
+<circle cx="796.7" cy="165" r="7" fill="#58a6ff"/>
+<line x1="800.4" y1="149" x2="800.4" y2="181" stroke="#e6edf3" stroke-width="3"/>
+<text x="205" y="240" fill="#d2a8ff" font-size="16" text-anchor="end">no_mosaic</text>
+<line x1="299.8" y1="235" x2="656.6" y2="235" stroke="#d2a8ff" stroke-width="3"/>
+<circle cx="656.6" cy="235" r="7" fill="#d2a8ff"/>
+<circle cx="299.8" cy="235" r="7" fill="#d2a8ff"/>
+<circle cx="643.9" cy="235" r="7" fill="#d2a8ff"/>
+<line x1="531.7" y1="219" x2="531.7" y2="251" stroke="#e6edf3" stroke-width="3"/>
+<text x="480" y="320" fill="#9aa4af" font-size="14" text-anchor="middle">mAP50-95 en hard. Cada punto es una semilla y la barra blanca, la media.</text>
+<text x="480" y="344" fill="#d29922" font-size="14" text-anchor="middle">Línea amarilla: la mejor semilla de base. La peor de light queda justo a su izquierda, así que no la supera.</text>
+</g>
+</svg>
